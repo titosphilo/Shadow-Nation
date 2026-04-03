@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Shadow Nation</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#f4ede0;font-family:'Lato',sans-serif;font-weight:300;color:#3a2a18;min-height:100vh}
+::selection{background:#c8a070;color:#fff}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#d4b898;border-radius:2px}
+.serif{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-weight:400}
+.screen{display:none;min-height:100vh;flex-direction:column}
+.screen.active{display:flex}
+.inner{max-width:620px;margin:0 auto;width:100%;padding:2rem 1.25rem 4rem}
+
+/* Nav */
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;padding-bottom:1rem;border-bottom:0.5px solid #d8c8b0}
+.nav-title{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:22px;color:#2a1a0a;font-weight:400;letter-spacing:-.01em}
+.nav-tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{padding:5px 12px;border-radius:16px;border:0.5px solid #d0bfa0;background:transparent;color:#8a7050;cursor:pointer;font-family:'Lato',sans-serif;font-size:12px;font-weight:300;transition:all .18s}
+.nav-tab.active,.nav-tab:hover{background:#fff8f0;color:#3a2a18;border-color:#b8956a}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 22px;border-radius:20px;border:1px solid #b8855a;background:#7a4e28;color:#f8edd8;cursor:pointer;font-family:'Lato',sans-serif;font-size:13px;font-weight:300;letter-spacing:.06em;transition:all .18s}
+.btn:hover{background:#8a5e38;border-color:#c89060}
+.btn.ghost{background:transparent;color:#7a5a38;border-color:#c8b090}
+.btn.ghost:hover{color:#4a2e10;background:#ede0cc}
+.btn.sm{padding:6px 14px;font-size:12px}
+.btn:disabled{opacity:.35;cursor:default}
+
+/* Cards */
+.card{background:#fff8f0;border:1px solid #d8c8b0;border-radius:12px;padding:18px 20px;margin-bottom:12px;cursor:pointer;transition:border-color .18s;box-shadow:0 1px 4px rgba(120,80,30,.06)}
+.card:hover{border-color:#b8956a}
+.card.active{border-color:#8a5e38}
+
+/* Progress bar */
+.progress-bar{width:100%;height:4px;background:#e8d8c0;border-radius:2px;margin-top:8px;overflow:hidden}
+.progress-fill{height:100%;background:#a07040;border-radius:2px;transition:width .4s}
+
+/* Daily reading */
+.day-badge{display:inline-block;padding:2px 10px;border-radius:10px;background:#ede0cc;border:0.5px solid #c8b080;font-size:11px;color:#7a5020;font-family:'Lato',sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.reading-text{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:17px;color:#2a1a0a;line-height:1.9;margin-bottom:1.5rem}
+.reading-meta{font-size:12px;color:#8a7050;letter-spacing:.06em;margin-bottom:1.5rem}
+
+/* Module list */
+.module-item{background:#fff8f0;border:1px solid #d8c8b0;border-radius:12px;padding:16px 18px;margin-bottom:10px;cursor:pointer;transition:border-color .18s;display:flex;gap:12px;align-items:flex-start}
+.module-item:hover{border-color:#b8956a}
+.module-num{font-family:'IM Fell English',Georgia,serif;font-size:22px;color:#3e3020;font-style:italic;flex-shrink:0;line-height:1}
+.module-title{font-family:'IM Fell English',Georgia,serif;font-size:16px;color:#4a3020;font-style:italic;margin-bottom:4px}
+.module-sub{font-size:12px;color:#8a7858;line-height:1.5}
+.module-done{font-size:11px;color:#80b860;margin-top:4px}
+
+/* Lesson reader */
+.lesson-title{font-family:'IM Fell English',Georgia,serif;font-size:22px;color:#2a1a0a;font-style:italic;margin-bottom:6px}
+.lesson-sub{font-size:12px;color:#9a8060;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.5rem}
+.lesson-body{font-size:15px;color:#3a2a18;line-height:1.85;margin-bottom:1.5rem}
+.lesson-body p{margin-bottom:1rem}
+.lesson-body strong{color:#5a3010;font-weight:400}
+.lesson-body h3{font-family:'IM Fell English',Georgia,serif;font-size:17px;color:#d4b888;font-style:italic;margin:1.5rem 0 .75rem;font-weight:400}
+.concept-box{background:#ede0cc;border:0.5px solid #c8b080;border-radius:10px;padding:16px 18px;margin:1.2rem 0}
+.concept-box p{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:15px;color:#5a3e1e;line-height:1.8}
+
+/* Exercises */
+.exercise-block{background:#fff8f0;border:1px solid #d8c8b0;border-radius:12px;padding:18px 20px;margin:1.5rem 0}
+.exercise-label{font-size:11px;color:#9a7850;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.exercise-title{font-family:'IM Fell English',Georgia,serif;font-size:16px;color:#4a3020;font-style:italic;margin-bottom:10px}
+.exercise-body{font-size:14px;color:#6a5038;line-height:1.75;margin-bottom:12px}
+.exercise-textarea{width:100%;background:#faf4ea;border:0.5px solid #d0b890;border-radius:8px;padding:12px 14px;color:#3a2a18;font-family:'Lato',sans-serif;font-size:14px;font-weight:300;line-height:1.6;resize:none;outline:none;min-height:100px}
+.exercise-textarea::placeholder{color:#b8a080}
+.exercise-btn{margin-top:10px}
+
+/* Quiz */
+.quiz-q{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:16px;color:#2a1a0a;line-height:1.7;margin-bottom:14px}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.quiz-opt{padding:10px 14px;border-radius:8px;border:1px solid #d8c8b0;background:#fff8f0;color:#4a3828;cursor:pointer;font-family:'Lato',sans-serif;font-size:14px;font-weight:300;text-align:left;transition:all .18s;line-height:1.5}
+.quiz-opt:hover{border-color:#b8956a;color:#2a1a0a;background:#faf0e0}
+.quiz-opt.correct{border-color:#5a8040;background:#e8f0e0;color:#2a5010}
+.quiz-opt.wrong{border-color:#b04030;background:#f8e8e0;color:#7a2010}
+.quiz-opt.reveal{border-color:#5a8040;background:#e8f0e0;color:#2a5010}
+.quiz-result{font-size:13px;line-height:1.6;margin-top:8px;margin-bottom:12px;padding:10px 14px;border-radius:8px;background:#ede0cc;border:0.5px solid #c8b080;color:#5a4030}
+.quiz-counter{font-size:12px;color:#9a7850;letter-spacing:.08em;margin-bottom:1.5rem}
+.score-circle{width:80px;height:80px;border-radius:50%;border:2px solid #b8956a;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-family:'IM Fell English',Georgia,serif;font-size:24px;color:#7a4e28;font-style:italic}
+
+/* Divider */
+.section-divider{border:none;border-top:0.5px solid #d8c8b0;margin:1.5rem 0}
+.label-small{font-size:11px;color:#9a7850;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeUp .3s ease both}
+
+/* ── Invite screen ── */
+.invite-hero{text-align:center;padding:1.5rem 0 1rem}
+.invite-hero-icon{font-size:36px;margin-bottom:10px}
+.invite-hero-title{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:22px;color:#2a1a0a;margin-bottom:6px}
+.invite-hero-sub{font-size:14px;color:#8a7050;line-height:1.7;max-width:380px;margin:0 auto}
+.share-card{background:#fff8f0;border:1px solid #d8c8b0;border-radius:14px;padding:16px 18px;margin-bottom:10px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .18s;text-decoration:none}
+.share-card:hover{border-color:#b8956a;background:#faf0e0;transform:translateY(-1px);box-shadow:0 2px 8px rgba(120,80,30,.1)}
+.share-icon{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.share-label{font-size:14px;color:#3a2a18;font-weight:400;margin-bottom:2px}
+.share-sub{font-size:12px;color:#9a8060}
+.copy-box{background:#faf4ea;border:1px solid #d0b890;border-radius:10px;padding:12px 14px;font-size:13px;color:#6a5038;line-height:1.65;word-break:break-all;margin-bottom:8px;cursor:pointer;transition:background .18s}
+.copy-box:hover{background:#f0e8d8}
+.invite-quote{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:15px;color:#5a3e1e;line-height:1.8;text-align:center;padding:1rem 0;border-top:0.5px solid #d8c8b0;border-bottom:0.5px solid #d8c8b0;margin:1.2rem 0}
+.copied-toast{display:inline-block;padding:3px 10px;border-radius:10px;background:#e8f0e0;border:0.5px solid #5a8040;font-size:11px;color:#3a7020;margin-left:8px;opacity:0;transition:opacity .3s}
+.copied-toast.show{opacity:1}
+
+
+/* ── Login / Welcome ── */
+.login-wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.25rem;background:#f4ede0}
+.login-card{background:#fff8f0;border:1px solid #d8c8b0;border-radius:20px;padding:2.5rem 2rem;max-width:440px;width:100%;box-shadow:0 2px 12px rgba(120,80,30,.1)}
+.login-logo{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:42px;color:#2a1a0a;text-align:center;margin-bottom:8px;letter-spacing:-.01em}
+.login-tagline{font-size:13px;color:#9a7850;text-align:center;line-height:1.7;margin-bottom:2rem}
+.field-label{font-size:12px;color:#7a5838;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;display:block}
+.field-input{width:100%;background:#faf4ea;border:1px solid #d0b890;border-radius:10px;padding:11px 14px;color:#3a2a18;font-family:'Lato',sans-serif;font-size:15px;font-weight:300;outline:none;transition:border-color .18s;margin-bottom:1rem}
+.field-input:focus{border-color:#b8956a}
+.field-input::placeholder{color:#c0a880}
+.tc-box{background:#faf4ea;border:1px solid #d0b890;border-radius:10px;padding:14px 16px;margin-bottom:1.2rem;max-height:160px;overflow-y:auto;font-size:12px;color:#7a5838;line-height:1.8}
+.tc-box h4{font-family:'IM Fell English',Georgia,serif;font-size:14px;color:#4a3020;margin-bottom:6px;font-style:italic;font-weight:400}
+.tc-check{display:flex;align-items:flex-start;gap:10px;margin-bottom:1.2rem;cursor:pointer}
+.tc-check input[type=checkbox]{width:18px;height:18px;accent-color:#7a4e28;flex-shrink:0;margin-top:2px;cursor:pointer}
+.tc-check-label{font-size:13px;color:#6a5038;line-height:1.6}
+
+/* ── Streak milestone ── */
+.milestone-banner{background:#ede0cc;border:1px solid #c8b080;border-radius:12px;padding:14px 18px;margin-bottom:1.2rem;text-align:center}
+.milestone-number{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:36px;color:#7a4e28;line-height:1}
+.milestone-msg{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:15px;color:#5a3e1e;margin-top:6px;line-height:1.6}
+
+/* ── Return banner ── */
+.return-banner{background:#fff8f0;border:1px solid #d8c8b0;border-radius:12px;padding:16px 18px;margin-bottom:1.2rem}
+.return-title{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:16px;color:#4a3020;margin-bottom:6px}
+.return-body{font-size:13px;color:#7a5838;line-height:1.7}
+
+/* ── Time-of-day badge ── */
+.tod-badge{display:inline-block;padding:3px 12px;border-radius:12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;font-family:'Lato',sans-serif}
+.tod-morning{background:#fff3d8;border:0.5px solid #d4a830;color:#8a5e10}
+.tod-evening{background:#e8e0f0;border:0.5px solid #9878b8;color:#5a3878}
+.tod-neutral{background:#ede0cc;border:0.5px solid #c8b080;color:#7a5020}
+
+/* ── One-sentence mode ── */
+.one-sentence{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:19px;color:#2a1a0a;line-height:1.85;margin-bottom:1rem}
+.expand-link{font-size:13px;color:#9a7050;cursor:pointer;letter-spacing:.04em;border:none;background:none;padding:0;font-family:'Lato',sans-serif;font-weight:300}
+.expand-link:hover{color:#5a3818}
+.full-reading{display:none}
+.full-reading.open{display:block}
+
+/* ── Send diary ── */
+.send-diary-wrap{background:#ede0cc;border:1px solid #c8b080;border-radius:12px;padding:16px 18px;margin-top:1.2rem}
+.send-diary-title{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:15px;color:#4a3020;margin-bottom:6px}
+.send-diary-body{font-size:13px;color:#7a5838;line-height:1.65;margin-bottom:10px}
+.email-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.therapist-email{flex:1;min-width:160px;background:#fff8f0;border:1px solid #d0b890;border-radius:8px;padding:8px 12px;color:#3a2a18;font-family:'Lato',sans-serif;font-size:13px;font-weight:300;outline:none}
+.therapist-email::placeholder{color:#c0a880}
+
+/* Meditation */
+.med-phase{font-size:11px;color:#9a7850;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.med-title{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:20px;color:#2a1a0a;margin-bottom:1.2rem;line-height:1.4}
+.med-body{font-size:15px;color:#4a3828;line-height:2;margin-bottom:1.2rem}
+.med-body p{margin-bottom:1.1rem}
+.med-close{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:14px;color:#9a7050;line-height:1.8;padding:14px 0;border-top:0.5px solid #d8c8b0;margin-top:1rem}
+.timer-ring{position:relative;width:80px;height:80px;margin:0 auto 1.2rem;cursor:pointer}
+.timer-ring svg{transform:rotate(-90deg)}
+.timer-ring circle{fill:none;stroke:#e8d8c0;stroke-width:4}
+.timer-ring .prog{stroke:#a07040;stroke-linecap:round;stroke-dasharray:220;stroke-dashoffset:220;transition:stroke-dashoffset 1s linear}
+.timer-ring .label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'IM Fell English',Georgia,serif;font-size:16px;color:#5a3e1e;font-style:italic}
+
+/* Inventory */
+.inv-q{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:16px;color:#2a1a0a;line-height:1.65;margin-bottom:8px}
+.inv-sub{font-size:13px;color:#8a7050;line-height:1.6;margin-bottom:10px}
+.inv-ta{width:100%;background:#faf4ea;border:0.5px solid #d0b890;border-radius:10px;padding:14px 16px;color:#3a2a18;font-family:'Lato',sans-serif;font-size:14px;font-weight:300;line-height:1.7;resize:none;outline:none;min-height:90px;transition:border-color .18s}
+.inv-ta:focus{border-color:#b8956a}
+.inv-ta::placeholder{color:#c8b090}
+.inv-entry{background:#fff8f0;border:1px solid #d8c8b0;border-radius:12px;padding:16px 18px;margin-bottom:10px}
+.inv-entry-date{font-size:11px;color:#9a7850;letter-spacing:.08em;margin-bottom:10px}
+.inv-entry-q{font-size:12px;color:#9a7050;letter-spacing:.06em;margin-bottom:4px;text-transform:uppercase}
+.inv-entry-a{font-size:14px;color:#4a3828;line-height:1.7;margin-bottom:12px;font-style:italic}
+.save-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#7a4e28;color:#f8edd8;padding:8px 20px;border-radius:20px;font-size:13px;font-family:'Lato',sans-serif;opacity:0;transition:opacity .3s;pointer-events:none;z-index:100}
+
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="screen-login" class="login-wrap">
+  <div class="login-card fade-in">
+    <div class="login-logo">☽ Shadow Nation</div>
+    <div style="font-size:11px;color:#b8956a;letter-spacing:.2em;text-transform:uppercase;text-align:center;margin-bottom:20px">A Jungian Practice</div>
+    <div class="login-tagline">A daily practice of self-knowledge.<br>Grounded in Jungian psychology.</div>
+
+    <label class="field-label" for="login-name">Your first name</label>
+    <input class="field-input" id="login-name" type="text" placeholder="How shall we address you?" autocomplete="given-name"/>
+
+    <label class="field-label" for="login-email">Your email <span style="color:#b8a080;font-size:11px;text-transform:none;letter-spacing:0">(optional — for sending your diary)</span></label>
+    <input class="field-input" id="login-email" type="email" placeholder="you@example.com" autocomplete="email"/>
+
+    <div class="tc-box">
+      <h4>Terms of use — please read</h4>
+      <p><strong>This is an entertainment and self-reflection application only.</strong> It is not a medical product, psychological treatment, or therapeutic service of any kind.</p>
+      <p style="margin-top:8px">The content presented — including texts, meditations, prompts, and exercises — is drawn from published Jungian educational materials and is provided for personal reflection and educational interest only. It does not constitute psychological advice, diagnosis, or treatment.</p>
+      <p style="margin-top:8px"><strong>This app is not a substitute for professional mental health care.</strong> If you are experiencing psychological distress, crisis, or symptoms of mental illness, please consult a qualified mental health professional.</p>
+      <p style="margin-top:8px">By entering, you acknowledge that the creators and publishers of this application accept no responsibility or liability for any consequences — direct or indirect — arising from your use of this app or the content it contains. All use is entirely at your own risk.</p>
+      <p style="margin-top:8px">All data you enter (journal entries, inventory responses) is stored locally on your device only. Nothing is transmitted to any server. Your privacy is fully protected.</p>
+    </div>
+
+    <label class="tc-check">
+      <input type="checkbox" id="tc-agree"/>
+      <span class="tc-check-label">I have read and understood the terms above. I know this app is for entertainment and personal reflection only, and is not a substitute for professional care.</span>
+    </label>
+
+    <button class="btn" style="width:100%;justify-content:center" onclick="doLogin()">Enter the practice →</button>
+    <p style="font-size:11px;color:#b8a080;text-align:center;margin-top:14px;line-height:1.7">Your data lives only on this device. Nothing is shared or transmitted.</p>
+  </div>
+</div>
+
+<!-- HOME -->
+<div id="screen-home" class="screen active">
+<div class="inner">
+  <div class="nav">
+    <div><div class="nav-title">☽ Shadow Nation</div><div style="font-size:10px;color:#b8956a;letter-spacing:.18em;text-transform:uppercase;margin-top:1px">Jungian Practice</div></div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showScreen('home')">Today</button>
+      <button class="nav-tab" onclick="showScreen('library')">Library</button>
+      <button class="nav-tab" onclick="showScreen('exercises')">Practice</button>
+      <button class="nav-tab" onclick="showScreen('quiz')">Quiz</button>
+      <button class="nav-tab" onclick="showScreen('meditate')">Meditate</button>
+      <button class="nav-tab" onclick="showScreen('inventory')">Evening</button>
+      <button class="nav-tab" onclick="showScreen('invite')">Invite ✦</button>
+    </div>
+  </div>
+
+  <div id="home-inner"></div>
+</div>
+</div>
+
+<!-- LIBRARY -->
+<div id="screen-library" class="screen">
+<div class="inner">
+  <div class="nav">
+    <div><div class="nav-title">☽ Shadow Nation</div><div style="font-size:10px;color:#b8956a;letter-spacing:.18em;text-transform:uppercase;margin-top:1px">Jungian Practice</div></div>
+    <div class="nav-tabs">
+      <button class="nav-tab" onclick="showScreen('home')">Today</button>
+      <button class="nav-tab active" onclick="showScreen('library')">Library</button>
+      <button class="nav-tab" onclick="showScreen('exercises')">Practice</button>
+      <button class="nav-tab" onclick="showScreen('quiz')">Quiz</button>
+      <button class="nav-tab" onclick="showScreen('meditate')">Meditate</button>
+      <button class="nav-tab" onclick="showScreen('inventory')">Evening</button>
+      <button class="nav-tab" onclick="showScreen('invite')">Invite ✦</button>
+    </div>
+  </div>
+  <div id="library-list"></div>
+</div>
+</div>
+
+<!-- LESSON READER -->
+<div id="screen-lesson" class="screen">
+<div class="inner">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.5rem">
+    <button class="btn ghost sm" onclick="showScreen('library')">← back</button>
+    <span style="font-size:12px;color:#6a5840" id="lesson-breadcrumb"></span>
+  </div>
+  <div id="lesson-content"></div>
+</div>
+</div>
+
+<!-- EXERCISES -->
+<div id="screen-exercises" class="screen">
+<div class="inner">
+  <div class="nav">
+    <div><div class="nav-title">☽ Shadow Nation</div><div style="font-size:10px;color:#b8956a;letter-spacing:.18em;text-transform:uppercase;margin-top:1px">Jungian Practice</div></div>
+    <div class="nav-tabs">
+      <button class="nav-tab" onclick="showScreen('home')">Today</button>
+      <button class="nav-tab" onclick="showScreen('library')">Library</button>
+      <button class="nav-tab active" onclick="showScreen('exercises')">Practice</button>
+      <button class="nav-tab" onclick="showScreen('quiz')">Quiz</button>
+      <button class="nav-tab" onclick="showScreen('meditate')">Meditate</button>
+      <button class="nav-tab" onclick="showScreen('inventory')">Evening</button>
+      <button class="nav-tab" onclick="showScreen('invite')">Invite ✦</button>
+    </div>
+  </div>
+  <div id="exercise-list"></div>
+</div>
+</div>
+
+<!-- QUIZ -->
+<div id="screen-quiz" class="screen">
+<div class="inner">
+  <div class="nav">
+    <div><div class="nav-title">☽ Shadow Nation</div><div style="font-size:10px;color:#b8956a;letter-spacing:.18em;text-transform:uppercase;margin-top:1px">Jungian Practice</div></div>
+    <div class="nav-tabs">
+      <button class="nav-tab" onclick="showScreen('home')">Today</button>
+      <button class="nav-tab" onclick="showScreen('library')">Library</button>
+      <button class="nav-tab" onclick="showScreen('exercises')">Practice</button>
+      <button class="nav-tab active" onclick="showScreen('quiz')">Quiz</button>
+      <button class="nav-tab" onclick="showScreen('meditate')">Meditate</button>
+      <button class="nav-tab" onclick="showScreen('inventory')">Evening</button>
+      <button class="nav-tab" onclick="showScreen('invite')">Invite ✦</button>
+    </div>
+  </div>
+  <div id="quiz-container"></div>
+</div>
+</div>
+
+
+<!-- MEDITATE -->
+<div id="screen-meditate" class="screen">
+<div class="inner">
+  <div class="nav">
+    <div><div class="nav-title">☽ Shadow Nation</div><div style="font-size:10px;color:#b8956a;letter-spacing:.18em;text-transform:uppercase;margin-top:1px">Jungian Practice</div></div>
+    <div class="nav-tabs">
+      <button class="nav-tab" onclick="showScreen('home')">Today</button>
+      <button class="nav-tab" onclick="showScreen('library')">Library</button>
+      <button class="nav-tab" onclick="showScreen('exercises')">Practice</button>
+      <button class="nav-tab" onclick="showScreen('quiz')">Quiz</button>
+      <button class="nav-tab active" onclick="showScreen('meditate')">Meditate</button>
+      <button class="nav-tab" onclick="showScreen('inventory')">Evening</button>
+      <button class="nav-tab" onclick="showScreen('invite')">Invite ✦</button>
+    </div>
+  </div>
+  <div id="meditate-container"></div>
+</div>
+</div>
+
+<!-- INVENTORY -->
+<div id="screen-inventory" class="screen">
+<div class="inner">
+  <div class="nav">
+    <div><div class="nav-title">☽ Shadow Nation</div><div style="font-size:10px;color:#b8956a;letter-spacing:.18em;text-transform:uppercase;margin-top:1px">Jungian Practice</div></div>
+    <div class="nav-tabs">
+      <button class="nav-tab" onclick="showScreen('home')">Today</button>
+      <button class="nav-tab" onclick="showScreen('library')">Library</button>
+      <button class="nav-tab" onclick="showScreen('exercises')">Practice</button>
+      <button class="nav-tab" onclick="showScreen('quiz')">Quiz</button>
+      <button class="nav-tab" onclick="showScreen('meditate')">Meditate</button>
+      <button class="nav-tab active" onclick="showScreen('inventory')">Evening</button>
+      <button class="nav-tab" onclick="showScreen('invite')">Invite ✦</button>
+    </div>
+  </div>
+  <div id="inventory-container"></div>
+</div>
+</div>
+
+
+<!-- INVITE -->
+<div id="screen-invite" class="screen">
+<div class="inner">
+  <div class="nav">
+    <div><div class="nav-title">☽ Shadow Nation</div><div style="font-size:10px;color:#b8956a;letter-spacing:.18em;text-transform:uppercase;margin-top:1px">Jungian Practice</div></div>
+    <div class="nav-tabs">
+      <button class="nav-tab" onclick="showScreen('home')">Today</button>
+      <button class="nav-tab" onclick="showScreen('library')">Library</button>
+      <button class="nav-tab" onclick="showScreen('exercises')">Practice</button>
+      <button class="nav-tab" onclick="showScreen('quiz')">Quiz</button>
+      <button class="nav-tab" onclick="showScreen('meditate')">Meditate</button>
+      <button class="nav-tab" onclick="showScreen('inventory')">Evening</button>
+      <button class="nav-tab active" onclick="showScreen('invite')">Invite ✦</button>
+    </div>
+  </div>
+  <div id="invite-container"></div>
+</div>
+</div>
+
+<div class="save-toast" id="save-toast">Saved ✓</div>
+
+<script>
+// ── COURSE DATA ────────────────────────────────────────────────────────────────
+
+const MODULES = [
+  {
+    id: 1,
+    icon: "🌑",
+    title: "What is the Shadow?",
+    subtitle: "An introduction to Jung's most essential concept",
+    days: [
+      {
+        title: "The part of us we prefer not to see",
+        text: "Carl Jung used the word <em>shadow</em> to describe all the aspects of our personality that we prefer not to face — the parts we have pushed aside, denied, or simply never developed. The shadow is not evil by nature. It is simply everything that did not fit the image we learned to present to the world. As children, we discovered which parts of ourselves won approval and which caused disapproval. Over time, we became skilled at showing only the acceptable face — what Jung called the <em>persona</em> — while the rest was pressed into darkness.",
+        concept: "The shadow is those parts of myself that, if brought to my awareness, I find troubling — the aspects I would repudiate, disown, or neglect."
+      },
+      {
+        title: "The shoes too small for us",
+        text: "One of the most important insights from the Jungian tradition is that the biggest shadow most of us carry is quite ordinary: we live smaller lives than we are capable of. We adapt, comply, and shrink ourselves to fit our surroundings. Jung said that we all walk in shoes too small for us. There is a larger life force that wants to express itself through us — hidden talents, unlived desires, unexplored capacities — and the failure to give these a place is itself a shadow issue. The shadow, in this sense, contains not just our worst impulses but our best unlived possibilities.",
+        concept: "Everybody carries a shadow, and the less it is embodied in conscious life, the denser and darker it gets."
+      },
+      {
+        title: "Four ways the shadow appears",
+        text: "The shadow does not stay quietly buried — it finds ways to enter the world. It appears in four main ways. First, it acts out unconsciously: we do things without understanding what is driving us. Second, it projects: we see in others what we refuse to see in ourselves. Third, it consumes us: we sometimes let ourselves go entirely in something forbidden, gambling, rage, obsession. Fourth, and most constructively, we can suffer it — we become aware of it, sit with the discomfort, and slowly begin to integrate what we find. This fourth path is what shadow work is about.",
+        concept: "The shadow shows up as: unconscious acting out, projection onto others, being consumed by it, or — the goal — conscious integration."
+      },
+      {
+        title: "The personal and the collective shadow",
+        text: "The shadow operates at two levels. The <em>personal shadow</em> is unique to each of us — the specific messages we absorbed from our particular family and social environment. But there is also a <em>collective shadow</em>: the repressed, denied, and disowned material of entire groups, cultures, and nations. When individuals refuse to examine their own shadow, they become vulnerable to collective shadow dynamics — scapegoating, tribalism, and the projection of their own darkness onto other groups. Shadow work is therefore not only a private psychological task but a contribution to the world.",
+        concept: "The shadow has both personal and collective layers. When inner shadow goes unacknowledged, it tends to appear on the outside as fate."
+      },
+      {
+        title: "The shadow as energy",
+        text: "It is tempting to think of the shadow as purely negative — something to be contained or eliminated. But the shadow is in fact an enormous source of energy. When we suppress anger about something that genuinely needed to be addressed, we lose the vitality that anger carries. When we repress creativity or courage because they were once punished, we lose access to those gifts. Shadow work is not about destroying the shadow but about reclaiming the energy bound up in it. The playful, spontaneous child that was pressed down; the strong opinion that was silenced — these too are part of what is waiting to be recovered.",
+        concept: "The shadow contains both negative traits we deny and positive gifts we were never permitted to develop."
+      }
+    ]
+  },
+  {
+    id: 2,
+    icon: "🪞",
+    title: "The Shadow in Relationships",
+    subtitle: "How projection and transference shape our closest bonds",
+    days: [
+      {
+        title: "Projection: seeing ourselves in others",
+        text: "Projection is the mechanism by which we take what lives inside our own psyche and place it outside onto another person. It happens automatically, without our knowledge or permission. When we disown something in ourselves — jealousy, ambition, cruelty, creativity — the psyche does not simply let it disappear. It finds it in the world around us. We become unusually irritated, fascinated, or disturbed by people who carry the very qualities we have refused to claim in ourselves. In this sense, the people who trigger us most strongly are not enemies but involuntary mirrors.",
+        concept: "Projection is a lens we place between ourselves and others. We think we are responding to them, but we are responding to an inner event."
+      },
+      {
+        title: "The stages of a projection",
+        text: "A projection follows a recognisable arc. It begins unconsciously — we see in someone what disturbs or captivates us, without realising we have placed it there. Then comes a moment of cognitive dissonance: the other person begins to act in ways that do not fit our projection. A power struggle follows — we try to force the other person back into the role we have assigned them. Eventually the projection collapses. We may feel betrayed or disappointed. The crucial fifth stage, which many never reach, is asking: what did I put onto this person that actually belongs to me?",
+        concept: "The stages: unconscious projection → cognitive dissonance → power struggle → collapse → (possibly) reclaiming the projection."
+      },
+      {
+        title: "Transference and the search for the Magical Other",
+        text: "Alongside projection operates <em>transference</em> — imposing the patterns of past relationships onto present ones. We carry deep into adult life the early stories formed in childhood: am I safe, am I valued, will I be abandoned? These unresolved scripts are transferred onto partners, friends, and employers. Romance is particularly vulnerable to this. Beneath the surface of falling in love often runs a hidden agenda: <em>I am counting on you to heal my wounds, to finish the story my parents began.</em> This search for the Magical Other — the perfect parent in adult clothing — is one of the shadow's most common disguises.",
+        concept: "No relationship with another person can be more evolved than my relationship to myself."
+      },
+      {
+        title: "Anxiety management as shadow",
+        text: "Much of what passes for normal behaviour is, at root, anxiety management. Faced with the twin threats of overwhelm and abandonment, we develop protective strategies in childhood that harden into character. There are three basic approaches: <em>avoidance</em> — stepping away from what threatens us; <em>power</em> — using control, manipulation, or force to manage our fear; and <em>compliance</em> — giving the world what it wants in order to stay safe. All three are governed by anxiety rather than by genuine, conscious choice. Recognising which strategy dominates our life is an important piece of shadow work.",
+        concept: "Where are my avoidant patterns? Where do I use power over others? Where do I give away my values in order to comply?"
+      },
+      {
+        title: "The gift of relationship",
+        text: "The deepest gift that honest relationship can offer us is precisely the pressure of another consciousness that refuses to confirm our projections. When a partner or friend disappoints our expectations, when the image we have built begins to crack, we are given a rare opportunity: to ask what we had placed on that person, and to take it back. Shadow work in relationships is not about perfecting the other person — it is about the slow, difficult work of tolerating ourselves more fully. When we do that, we become less hungry, less demanding, and more genuinely present to the actual person in front of us.",
+        concept: "The first principle of shadow work in relationships is my ability to tolerate myself. If I cannot tolerate myself, how can I truly tolerate another?"
+      }
+    ]
+  },
+  {
+    id: 3,
+    icon: "🌀",
+    title: "Projection & the Unconscious",
+    subtitle: "How complexes project and what to do about it",
+    days: [
+      {
+        title: "What is a complex?",
+        text: "Jung used the word <em>complex</em> to describe a cluster of emotionally charged memories and associations that operates with a degree of autonomy inside the psyche. A complex is formed when a strong emotional experience — particularly from childhood — creates a knot of feelings and beliefs that the ego cannot fully absorb. These knots continue to exert influence from beneath the surface, often without our awareness. A complex becomes particularly problematic when it is entirely unconscious: it then acts on us, shapes our reactions, and drives our projections — yet we believe we are simply responding to the world.",
+        concept: "A complex is an emotionally charged fragmentary story, rooted in a conditioning experience, that continues to replay throughout our lives."
+      },
+      {
+        title: "Three signs you are projecting",
+        text: "How can you tell when a complex is projecting? There are three reliable signals. The first is a strong physical or emotional reaction — irritation, tears, excitement, a tight chest, a sudden headache — that is disproportionate to what actually happened. The second is a feeling of absolute certainty: you <em>know</em> you are right, you <em>know</em> something about the other person, and the complexity of the situation collapses into a single conviction. The third is persistence: you continue to carry the issue long after the moment has passed, returning to it mentally for hours or days. These are the fingerprints of a complex in motion.",
+        concept: "Identifiers of projection: strong emotional or physical reaction, one-sided certainty, and the inability to put the issue down."
+      },
+      {
+        title: "Hooks and carriers",
+        text: "Projections do not land randomly. They land on people who <em>hook</em> them — individuals who carry something that resonates with the projected content. This does not mean the other person is exactly what we project. If we project dishonesty onto someone, it does not necessarily mean we are dishonest — but there is some aspect of our own psychology, perhaps a fear of our own dishonesty or a wound around betrayal, that is activated. Understanding what hooks a projection in us shifts attention away from blaming others and towards the deeper question: what within me is alive and active here?",
+        concept: "What is important is not just that we project, but what specific quality hooks the projection — and what that reveals about an inner complex."
+      },
+      {
+        title: "Reclaiming your projections",
+        text: "Working with a projection requires a particular kind of movement: from outside to inside. Begin with a word that triggers you — a trait in someone that disturbs or fascinates you strongly. Explore the synonyms and antonyms of that word. Then write freely about your associations: what do you believe about people who have this quality? Where did that belief come from? Then ask the harder question: where, in your own life, even in a small or subtle way, does this quality live in you? This is not self-accusation — it is the act of reclaiming energy that has been externalised.",
+        concept: "Working with projections allows us to access unconscious complexes and their beliefs, so we can gradually shift their hold on our lives."
+      },
+      {
+        title: "The shadow contains gifts too",
+        text: "Shadow work is often associated with facing darkness — and it is true that this is part of the work. But the shadow also contains what Jungians call the <em>golden shadow</em>: positive qualities that were suppressed because they were once unsafe to express. The child who was shamed for being too loud may carry a suppressed gift for creative expression. The person who was punished for assertiveness may carry a suppressed capacity for authentic leadership. Part of the journey is recognising and reclaiming not only what we fear in ourselves, but what we admire in others and have not yet claimed as our own.",
+        concept: "Shadow work addresses not only negative and destructive complexes, but also the positive and constructive qualities that live unrecognised within the unconscious."
+      }
+    ]
+  },
+  {
+    id: 4,
+    icon: "🌱",
+    title: "Exploring Your Personal Shadow",
+    subtitle: "Practical tools for self-examination and integration",
+    days: [
+      {
+        title: "The virtues exercise",
+        text: "One of the most illuminating entry points into the personal shadow is to begin with your virtues — the qualities you genuinely believe you embody and value. List three. Then identify their opposites. Most people expect to find the shadow only in the opposites — the stinginess to their generosity, the cruelty to their kindness. But the shadow is often hidden within the virtues themselves: the generosity that secretly demands gratitude, the honesty that becomes a weapon, the strength that crushes what is delicate. Looking honestly at when your virtues have caused harm opens a door that simple self-criticism cannot.",
+        concept: "Sometimes too much of a virtue signals shadow involvement. The opposite of a virtue can show us what we have denied; the shadow of a virtue can show us what we have been blind to."
+      },
+      {
+        title: "Patterns as shadow messages",
+        text: "The shadow does not speak in abstractions. It speaks in patterns: the same kind of conflict that arises again and again in your relationships, the same response you give under pressure, the recurring sense of being wronged or misunderstood, the particular circumstances in which you consistently let yourself down. These patterns are not random. Each one is in service to an underlying story — a complex, a wound, a decision made in childhood about what the world was like. The question is not simply 'why does this keep happening?' but 'what part of me is this pattern protecting, and from what?'",
+        concept: "The best place to begin personal analysis is to notice and examine your patterns. They replay throughout the day without our intending them to."
+      },
+      {
+        title: "The legacy of your parents",
+        text: "Jung said that the greatest burden a child must bear is the unlived life of the parent. Our parents — or whoever raised us — were the original world. Their fears became our fears, their unspoken hungers shaped our appetites, their stuck places marked the places where we too tend to get stuck. This is not a reason for blame. Our parents did the best they could with what they had; they carried their own unlived material from their own parents. But looking honestly at where each parent was most constrained — what they could not allow themselves to feel, hope for, or become — can illuminate much of what drives us without our knowing.",
+        concept: "Where I am stuck is often where my parents were stuck. Examining this is not judgment — it is the beginning of a different story."
+      },
+      {
+        title: "Growing up — the shadow of accountability",
+        text: "One of the subtler forms the shadow takes is the refusal to grow up in certain areas of our lives. Not immaturity in any obvious sense, but the quiet waiting for permission that never comes — the permission to do what we most want to do, to hold the values we actually hold, to feel what we genuinely feel. Many people live their adult lives according to scripts written by others: the institution, the family, the culture. Identifying the places where we have outsourced our authority is one of the most significant and uncomfortable discoveries shadow work can produce.",
+        concept: "Where are you still waiting for permission? Who have you allowed to define what is right to think, feel, believe, and desire? What do <em>you</em> actually think, feel, believe, and desire?"
+      },
+      {
+        title: "The work is ongoing",
+        text: "Shadow work is not a project with a completion date. The shadow does not disappear once named; it deepens and transforms. As we grow, new layers become accessible. Complexes that seemed resolved will return in a different form. This is not failure — it is the nature of a living psyche. What changes through the work is not that the shadow is eliminated but that our relationship to it shifts. We become less possessed by it, more able to notice it in motion, less likely to act it out blindly. We become, as Jung put it, more whole — not perfect, but more honestly and fully human.",
+        concept: "The goal is not to cure or eliminate the shadow, but to grow larger than it — to see it, suffer it consciously, and integrate it over the course of a lifetime."
+      }
+    ]
+  },
+  {
+    id: 5,
+    icon: "☯",
+    title: "The Shadow & the Larger Questions",
+    subtitle: "Religion, meaning, and what it means to live consciously",
+    days: [
+      {
+        title: "The shadow in our beliefs",
+        text: "Our beliefs are not exempt from shadow. The shadow infiltrates not just our behaviour but our convictions — the ideological certainties we use to organise the world, the religious or philosophical frameworks we cling to, the tribal identities that tell us who belongs and who does not. Wherever a belief becomes rigid, wherever doubt becomes intolerable, wherever the complexity of another's experience must be simplified into a caricature — the shadow is operating. Jung was blunt: the most dangerous people are not those who are obviously wicked, but those who are so convinced of their own righteousness that they cannot see what they are doing.",
+        concept: "Wherever we find rigid certainty, we are likely to find anxiety. The certainty is a defence against the shadow."
+      },
+      {
+        title: "Symbols, signs, and the living mystery",
+        text: "Jung distinguished between a living <em>symbol</em> and a dead <em>sign</em>. A symbol is an image that genuinely connects us to something beyond our understanding — it carries emotional and spiritual charge, it opens rather than closes, it points towards mystery. A sign is the empty remainder of what was once a symbol: the form without the experience, the ritual without the encounter. Much of what passes for religious or spiritual life today is the repetition of signs. The work of consciousness — including shadow work — involves recovering the capacity for genuine encounter with what is larger than the ego's control.",
+        concept: "The important question is not whether one is sincere in their beliefs, but whether those beliefs still link them in a felt way to the primal experience of mystery."
+      },
+      {
+        title: "Anxiety and the fundamental task",
+        text: "Beneath all the strategies the ego deploys — avoidance, control, compliance, projection — lies anxiety. Anxiety is not a disorder. It is the honest response of a finite being to an infinite, unknowable existence. The question is not whether we feel anxiety, but what our anxiety makes us do or prevents us from doing. Shadow work, in its deepest form, is learning to live more fully in the presence of anxiety rather than allowing it to govern our choices from below the threshold of awareness. As Jung said: we do not cure our difficulties. We grow larger than they are.",
+        concept: "The challenge is not to become free of anxiety — that is impossible — but to live as fully as we can in its presence."
+      },
+      {
+        title: "What we owe to ourselves and others",
+        text: "Jung said at his Yale lecture that if you take on this shadow work, you will be doing a profound service to yourself, your family, and the world. When we do not reckon with our own shadow, we project it onto others — individuals, communities, nations. The violence, prejudice, and cruelty of history are, in large part, the collective shadow made visible. Every person who takes honest responsibility for their own darkness, who brings even a small portion of it into consciousness and holds it there, lifts a little of the weight from the world. This is what makes shadow work not merely therapeutic but ethical.",
+        concept: "The best thing I can do for myself and for society is to own my own shadow material. This is difficult, humbling — and necessary."
+      },
+      {
+        title: "Toward integration",
+        text: "Integration does not mean the shadow disappears or that the dark becomes light. It means that what was split begins to be held together. The parts of ourselves we most feared or despised are not destroyed but brought into relationship with the whole. The energy bound up in repression is gradually freed. We become more complex, more textured, more genuinely ourselves — less a performance of what we think we should be, and more an honest expression of what we actually are. This is what Jung called <em>individuation</em>: the life-long movement toward wholeness, not perfection.",
+        concept: "Integration is not the disappearance of the shadow but the growth of a consciousness large enough to hold it — and to live more fully because of it."
+      }
+    ]
+  },
+  {
+    id: 6,
+    icon: "🔥",
+    title: "Bonus: Daily Reflections",
+    subtitle: "Extra contemplations for deepening the work",
+    days: [
+      {title:"What troubles you about yourself?",text:"Set aside a few minutes and ask, with genuine honesty: what parts of my character do I find most troubling? Not the faults others have pointed out — those may be projections. But the ones you know about, the ones you return to in the dark of the night, the ones you would not want spoken aloud. The shadow begins where self-knowledge becomes uncomfortable. Sitting with that discomfort, without rushing to justify or explain, is already a significant act.",concept:"The shadow is that which I do not wish to address or own in myself."},
+      {title:"What do you admire that you cannot allow yourself to be?",text:"Think of someone you deeply admire — a quality they have that moves you. Now ask whether that quality lives in you, in some form, unexpressed. Admiration of this particular intensity is often a signal of the golden shadow: we are moved by what we have not yet claimed. What would it mean to allow yourself to develop that quality? What obstacle — internal or external — stands in the way?",concept:"We project our own possibilities of growth and accomplishment onto the people we idealise."},
+      {title:"Where are you living a lie?",text:"Not a dramatic falsehood, but the slow, quiet accommodation of living as someone you are not quite — at work, in relationships, in how you present yourself to the world. Where are you performing rather than inhabiting? Where have you adopted the values or expectations of your institution, your family, your culture — and called them your own? The shadow often hides not in our obvious transgressions but in the gap between who we pretend to be and who we actually are.",concept:"Shadow work requires radical honesty — not about what others have done, but about the stories we tell ourselves."},
+      {title:"What would you do if fear were not in charge?",text:"Much of what we do not do is kept in place by fear — fear of criticism, fear of failure, fear of being truly seen, fear of the largeness of our own possibilities. Identify one thing you have not done or not said or not pursued because fear was making the decision. Then ask: is that fear actually protecting something real, or is it an old complex from childhood that has outlived its usefulness? Fear is not the enemy — but a life governed entirely by fear is the most common form of the unlived life.",concept:"Fear is the culprit. If you can face the fear and push through it, you will find your life can be enlarged."}
+    ]
+  }
+];
+
+// Flatten all days for linear progression
+const ALL_DAYS = [];
+MODULES.forEach(m => {
+  m.days.forEach((d, di) => ALL_DAYS.push({...d, moduleId: m.id, moduleTitle: m.title, moduleIcon: m.icon, dayInModule: di+1}));
+});
+const TOTAL_DAYS = ALL_DAYS.length;
+
+// ── EXERCISES ─────────────────────────────────────────────────────────────────
+
+const EXERCISES = [
+  {
+    id:"e1", icon:"✦", title:"The Virtues Inventory",
+    module:"Module 4 — Exploring Your Personal Shadow",
+    intro:"This exercise, drawn from Jungian depth psychology, uses your virtues as a doorway into shadow material. It takes patience and genuine honesty.",
+    steps:[
+      "List three qualities you genuinely try to practise in your life — for example, honesty, generosity, strength.",
+      "For each virtue, write its opposite. Then look at where that opposite has appeared in your behaviour, even subtly or briefly.",
+      "Now think of a specific time when practising one of these virtues caused harm — to yourself, a partner, a child, a colleague. Write what happened.",
+      "Finally: where does the <em>shadow of the virtue itself</em> live? Where has your strength been crushing, your honesty been a weapon, your generosity been a demand?"
+    ],
+    prompts:["My three virtues and their opposites:","A time a virtue of mine caused harm:","Where the shadow of my virtue lives:"]
+  },
+  {
+    id:"e2", icon:"🪞", title:"Projection Mapping",
+    module:"Module 3 — Projection & the Unconscious",
+    intro:"Identify a projection you are currently carrying. This means finding someone who triggers a strong reaction in you — positive or negative.",
+    steps:[
+      "Think of someone who irritates, disturbs, or captivates you more than the situation seems to warrant.",
+      "List the specific words you would use to describe that person's most troubling or fascinating quality.",
+      "Now explore the antonyms of those words. Write about your associations — what do you believe about people who have this quality?",
+      "Ask with radical honesty: where, even subtly, does this quality live in me? Not as accusation — as inquiry."
+    ],
+    prompts:["The person and the quality that triggers me:","My beliefs and associations around this quality:","Where this quality might live in me:"]
+  },
+  {
+    id:"e3", icon:"🌀", title:"Pattern Recognition",
+    module:"Module 4 — Exploring Your Personal Shadow",
+    intro:"Patterns are the shadow's most legible handwriting. This exercise asks you to read it.",
+    steps:[
+      "Identify a pattern that keeps repeating in your life — a kind of conflict that recurs, a feeling that comes back, a situation you keep ending up in.",
+      "Describe the pattern as if you were watching it happen to a stranger. What do you notice about it from the outside?",
+      "Ask: what story is this pattern in service to? What is it protecting me from having to face?",
+      "What would change in your life if this pattern no longer ran? What would you have to risk?"
+    ],
+    prompts:["The pattern I keep living:","What the pattern looks like from the outside:","What story it might be serving, and what it's protecting:"]
+  },
+  {
+    id:"e4", icon:"🩸", title:"The Parent Question",
+    module:"Module 4 — Exploring Your Personal Shadow",
+    intro:"In Jungian psychology, the greatest burden a child must bear is the unlived life of the parent. This exercise asks you to trace that inheritance.",
+    steps:[
+      "Think of your mother. Where was she most stuck? What did she never allow herself to feel, pursue, or become?",
+      "Where does that stuckness show up in your own life — not as a copy, but as a pattern you inherited?",
+      "Now do the same for your father, or any other primary figure who shaped your early world.",
+      "Reflect: what would it mean to live a part of life that your parents could not?"
+    ],
+    prompts:["Where my mother was most stuck, and how that lives in me:","Where my father was most stuck, and how that lives in me:","What unlived life I might be carrying on their behalf:"]
+  },
+  {
+    id:"e5", icon:"🌙", title:"Where Are You Stuck?",
+    module:"Module 4 — Exploring Your Personal Shadow",
+    intro:"This exercise points directly at the places where the shadow holds life in suspension.",
+    steps:[
+      "List the talents you are not developing, the dreams you are not pursuing, the stagnant places you are not addressing.",
+      "For each one: what do you fear you would have to face if you got unstuck? Name the fear specifically.",
+      "Ask whether this fear is realistic now — or whether it belongs to a much younger version of you, formed in a different world.",
+      "What is one concrete thing you could do to begin moving in the direction of that unlived part of yourself?"
+    ],
+    prompts:["Where I am stuck — the dreams and talents in suspension:","The fears that keep me there:","One thing I could actually do:"]
+  },
+  {
+    id:"e6", icon:"⚖", title:"The 3-2-1 Process",
+    module:"Module 3 — Projection & the Unconscious",
+    intro:"A structured method for integrating a projection, drawn from Ken Wilber's Integral Life Practice. It works through three perspectives.",
+    steps:[
+      "<strong>Face it (3rd person):</strong> Describe the person or quality that triggers you, objectively, as if describing them to someone else. Use 'he', 'she', or 'they'.",
+      "<strong>Talk to it (2nd person):</strong> Now speak directly to this quality, as if it were present. Ask it: why are you here? What do you want from me? What do you need?",
+      "<strong>Be it (1st person):</strong> Now become the quality. Speak in first person — I am angry, I am arrogant, I am afraid. Embody it, even if it feels awkward. This is the act of reclaiming."
+    ],
+    prompts:["3rd person — describe the quality objectively:","2nd person — what I would say directly to this quality:","1st person — speaking as the quality itself:"]
+  }
+];
+
+// ── QUIZ DATA ─────────────────────────────────────────────────────────────────
+
+const QUIZ_QUESTIONS = [
+  {q:"According to Jung, the shadow is best described as:",opts:["The evil part of the human personality","Everything in us that we have disowned, denied, or never developed","The unconscious desire for power over others","The part of the mind that controls our impulses"],correct:1,explanation:"The shadow includes anything pushed out of conscious awareness — not only our darker impulses, but also positive qualities we were never permitted to express."},
+  {q:"Projection is:",opts:["A deliberate strategy for managing difficult emotions","A conscious decision to blame others for our problems","An unconscious mechanism by which inner content is experienced as existing in others","A technique used only in formal psychoanalysis"],correct:2,explanation:"Projection happens automatically — the ego disowns material and perceives it as existing outside, in other people or in the world. We do not choose to project; we discover we have been doing it."},
+  {q:"Jung said that a person without shadow is:",opts:["Enlightened","Psychologically healthy","Shallow","Dangerous"],correct:2,explanation:"Jung was clear: a shadowless person is a shallow person. The shadow is not a flaw to be fixed but a dimension of depth. Attempting to eliminate it entirely produces inflation and rigidity."},
+  {q:"In Jungian terms, a 'complex' is:",opts:["A severe mental disorder","A cluster of emotionally charged memories and associations operating with autonomy","A type of defence mechanism equivalent to repression","A stage in the individuation process"],correct:1,explanation:"A complex is not a disorder — it is a normal feature of the psyche. It becomes problematic only when it operates entirely outside conscious awareness, driving behaviour without our knowledge."},
+  {q:"Transference in relationships refers to:",opts:["The mutual exchange of emotional energy between two people","Projecting past relationship patterns onto present ones","The transfer of power from one partner to another","Becoming emotionally dependent on a therapist"],correct:1,explanation:"Transference happens when we impose the scripts, expectations, and wounds from our early relational history onto people in our current lives — seeing our parents in our partners, for example."},
+  {q:"The 'golden shadow' refers to:",opts:["The aspects of the shadow that are only mildly negative","Positive qualities that have been unconsciously repressed","The shadow material that is most difficult to integrate","Jung's name for the collective unconscious"],correct:1,explanation:"The golden shadow contains positive qualities — creativity, strength, assertiveness — that were suppressed because they were unsafe to express. Integrating them is as important as acknowledging darker material."},
+  {q:"According to Jung, the biggest shadow area in most people's lives is:",opts:["Repressed sexuality","Suppressed anger","Living small, safe, adapted lives that don't express our full potential","The refusal to acknowledge envy"],correct:2,explanation:"Jungian depth psychology is emphatic on this point: the most pervasive shadow is the choice — often unconscious — to live a narrower life than we are capable of. The shadow here is not what we do but what we fail to become."},
+  {q:"Which of the following is NOT one of the four ways the shadow manifests, according to Jung?",opts:["Acting it out unknowingly","Projecting it onto others","Consciously choosing to suppress it","Being consumed by it entirely"],correct:2,explanation:"The four modalities are: unconscious acting out, projection, being consumed by it, and the fourth — suffering it consciously and beginning to assimilate it. Conscious suppression is different from unconscious repression and is not one of Jung's four modalities."},
+  {q:"When we idealise another person, we are most likely:",opts:["Forming a genuinely healthy attachment","Projecting our own unlived potential onto them","Expressing healthy admiration and gratitude","Responding to a real and objective quality in them"],correct:1,explanation:"Idealisation is often a positive projection — we place onto another person the qualities we have not yet claimed in ourselves. The intensity of the fascination is the signal."},
+  {q:"Jung's concept of the persona refers to:",opts:["The authentic core of the self","The social mask we present to the world","The bridge between the conscious and unconscious","The shadow's most visible expression"],correct:1,explanation:"The persona is the face we present to society — the role, the social performance. It is not inherently false, but when we identify entirely with it and forget what lies behind it, the shadow grows denser and more autonomous."},
+  {q:"According to the Applied Jungian module, a projection is most likely 'hooked' when:",opts:["The other person is particularly difficult to get along with","Something in the other person resonates with an inner complex","The projection is particularly strong and well-developed","We have previously projected the same content onto someone else"],correct:1,explanation:"Projections do not land randomly. They are drawn to people who carry something that activates an inner complex — a quality, a wound, a fear, or an unacknowledged desire."},
+  {q:"In Jungian psychology, the three ways of responding to the threat of overwhelm are:",opts:["Fight, flight, and freeze","Avoidance, use of power, and compliance","Repression, projection, and compensation","Denial, anger, and bargaining"],correct:1,explanation:"Jungian depth psychology identifies these three adaptive strategies as the main ways humans manage the existential threats of overwhelm and abandonment. All three are ultimately governed by anxiety rather than conscious choice."},
+  {q:"According to Jungian shadow work, the first principle is:",opts:["The willingness to face one's darkest impulses","The capacity to tolerate the full complexity of oneself","The decision to seek professional help","The ability to identify projections before they land"],correct:1,explanation:"The foundational capacity required for shadow work is the ability to tolerate oneself — to face what one finds there without immediately defending against it or projecting it outward."},
+  {q:"Jung said that what we do not make conscious:",opts:["Will dissolve naturally over time","Directs our lives and we call it fate","Cannot be integrated through any therapeutic process","Strengthens the ego"],correct:1,explanation:"This is one of Jung's most quoted formulations: until we make the unconscious conscious, it will drive our lives from below the surface — and we will interpret its effects as external events, as luck or fate."},
+  {q:"The goal of shadow integration is:",opts:["To eliminate dark impulses and become a more moral person","To achieve a state permanently free from psychological conflict","To grow large enough to hold all aspects of oneself in conscious awareness","To replace shadow material with virtuous behaviour"],correct:2,explanation:"Integration is not purification. It is expansion — the growth of a consciousness capable of holding more of what is real, including what is difficult, without collapsing or acting out. The shadow does not disappear; our relationship to it transforms."}
+];
+
+// ── STATE ──────────────────────────────────────────────────────────────────────
+
+let state = {
+  currentDay: 0,
+  completedDays: [],
+  quizState: { current: 0, answers: [], score: 0, done: false },
+  exerciseNotes: {},
+  inventoryEntries: {},
+  userName: '',
+  userEmail: '',
+  therapistEmail: '',
+  lastOpenDate: '',
+  streakLastMilestone: 0
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem('sw_course_v2');
+    if (raw) { const s = JSON.parse(raw); state = {...state, ...s}; }
+  } catch {}
+}
+
+function doLogin() {
+  const name = document.getElementById('login-name').value.trim();
+  const email = document.getElementById('login-email').value.trim();
+  const agreed = document.getElementById('tc-agree').checked;
+  if (!name) { alert('Please enter your first name.'); return; }
+  if (!agreed) { alert('Please read and accept the terms before entering.'); return; }
+  state.userName = name;
+  state.userEmail = email;
+  saveState();
+  document.getElementById('screen-login').style.display = 'none';
+  enterApp();
+}
+
+function enterApp() {
+  const today = todayKey();
+  const lastOpen = state.lastOpenDate;
+  const daysMissed = lastOpen ? Math.floor((new Date(today) - new Date(lastOpen)) / 86400000) : 0;
+  state.lastOpenDate = today;
+  saveState();
+  if (daysMissed >= 2) {
+    showReturnScreen(daysMissed);
+  } else {
+    showScreen('home');
+  }
+}
+
+function showReturnScreen(days) {
+  const el = document.getElementById('screen-home');
+  el.classList.add('active');
+  document.querySelectorAll('.screen').forEach(s => { if (s !== el) s.classList.remove('active'); });
+  renderHome(days);
+}
+function saveState() {
+  try { localStorage.setItem('sw_course_v2', JSON.stringify(state)); } catch {}
+}
+
+
+// ── MEDITATIONS ────────────────────────────────────────────────────────────────
+
+const MEDITATIONS = [
+  {phase:"Opening the inner gaze",title:"Meeting the stranger within",duration:5,
+   body:`<p>Find a comfortable position. Let your breathing slow — not forced, just allowed. Each exhale releases a little of the day's noise.</p>
+<p>Today, simply acknowledge that there is more of you than what you show the world. There are parts that have been waiting quietly in the dark. You are not here to drag them into the light by force. You are here simply to let them know you are willing to look.</p>
+<p>Breathe in. Somewhere inside you, something is stirring — a quality, a feeling, an old memory. You don't need to name it yet. Just let it be present. Breathe out.</p>
+<p>You are not only what you have been told you are. There is more. And it is not something to fear. It is something to meet.</p>`,
+   close:"Sit quietly for a moment before returning to the day. Notice what arose without trying to analyse it yet."},
+  {phase:"Working with the body",title:"Where tension lives",duration:5,
+   body:`<p>Close your eyes and bring your attention inward. Begin a slow scan of your body — not looking for anything in particular, simply listening.</p>
+<p>Notice where you hold tension. The jaw, the shoulders, the chest, the gut. Don't try to release it. Just notice. Tension is not a flaw. It is information. Your body has been keeping something safe for you.</p>
+<p>Choose one area of tension and stay with it. Breathe into it gently. Ask — not out loud, just inwardly — what is here? What have I been holding? What has this part of me been protecting?</p>
+<p>You don't need an answer today. The act of asking is the work. The body knows things the mind has not yet allowed itself to know.</p>`,
+   close:"Before you open your eyes, thank your body for what it has been carrying."},
+  {phase:"Projection practice",title:"The mirror of irritation",duration:6,
+   body:`<p>Settle into stillness. Take three slow breaths and let the day begin to recede.</p>
+<p>Bring to mind someone who irritated or disturbed you recently. Not the worst enemy — just someone whose behaviour produced a reaction stronger than the situation seemed to call for.</p>
+<p>Hold them gently in your mind's eye. Now ask yourself: what is the specific quality in them that most bothers me? Let a word arise — arrogant, needy, dishonest, cold, weak.</p>
+<p>Now — and this is the harder step — turn the question inward. Not: am I exactly like this person? But: where, in my own life, even in a small way, does this quality live? Where has it shown up, even once, even in disguise?</p>
+<p>Breathe with whatever you find. This is not accusation. It is reclamation. Whatever disturbs us in others holds a thread that leads somewhere in ourselves.</p>`,
+   close:"Return to easy breathing. There is no need to resolve anything today — the noticing is enough."},
+  {phase:"Inner child",title:"The child who learned to hide",duration:6,
+   body:`<p>Let yourself settle. Let the breath become slow and natural.</p>
+<p>Imagine yourself as a child — six, seven, eight years old. See that child as clearly as you can. What does she or he look like? What is the expression on their face?</p>
+<p>Now ask: what did this child learn to hide? What quality — playfulness, anger, sensitivity, ambition, sadness — was it no longer safe to show? What happened when they showed it?</p>
+<p>Let the child know — not in words, just in the quality of your attention — that you can see them now. That what they were told to hide was not shameful. It was simply inconvenient for the adults around them.</p>
+<p>Breathe. Stay with this child for a moment without needing to fix anything. The presence itself is healing.</p>`,
+   close:"When you are ready, bring your adult self and that child back into the same room. You carry them still."},
+  {phase:"The four modalities",title:"How your shadow shows today",duration:5,
+   body:`<p>Breathe gently and bring your attention to the day behind you or the day ahead.</p>
+<p>The shadow shows itself in four ways: it acts out unconsciously; it projects onto others; it consumes us entirely; or — when we are paying attention — we suffer it and begin to integrate it.</p>
+<p>Ask yourself quietly: how did my shadow show up today, or how might it show up? Was there a moment of acting without quite knowing why? A strong reaction to someone? A pull toward something excessive or numbing?</p>
+<p>Don't judge what you find. These are not character flaws. They are signals. They are the shadow trying to be known. Your willingness to ask the question is already different from not asking it.</p>`,
+   close:"Breathe. The shadow noticed is already a shadow becoming less powerful."},
+  {phase:"Dream work",title:"What the night brought",duration:6,
+   body:`<p>Find stillness. If you have a recent dream — even a fragment, a mood, an image — bring it gently to mind. If not, simply allow whatever arose in the night, however faint, to have a presence.</p>
+<p>Dreams speak in the language of symbol. A figure chasing you, a house with locked rooms, a descent into water. The meaning is rarely literal. Ask: what feeling did this dream carry? Not what did it mean, but what did it feel like?</p>
+<p>Now imagine returning to the dream — walking back in consciously. If there is a figure there, approach it. Ask: who are you? What do you want? What are you here to show me?</p>
+<p>Let whatever comes arise without censoring it. The unconscious will use what is available. Even fragments are useful. Even the feeling of a dream forgotten is worth sitting with.</p>`,
+   close:"Write the dream down if you can. The act of recording keeps the thread alive for the unconscious to continue working."},
+  {phase:"Anxiety and its roots",title:"Following the thread of fear",duration:6,
+   body:`<p>Settle into your breath. Let the ordinary noise of thought begin to quiet.</p>
+<p>Anxiety is one of the shadow's most common gateways. Not the anxiety itself — but what lies beneath it. Today, we follow the thread.</p>
+<p>Ask yourself: what am I anxious about right now, or most often? Let something come without analysing it. A situation, a person, a possibility.</p>
+<p>Now ask the next question: what would it mean if the thing I fear actually happened? And what would that mean? Keep following the thread down, one level deeper each time, until you arrive somewhere that feels very old — a story formed long before now, in a much younger body.</p>
+<p>This is where the complex lives. Breathe into it without trying to dismantle it. Simply knowing where it lives is the beginning of freedom from it.</p>`,
+   close:"The anxiety is not who you are. It is a strategy formed by a child who needed it. You no longer have to need it in the same way."},
+  {phase:"The golden shadow",title:"What you admire, you carry",duration:5,
+   body:`<p>Find your breath and let the day quiet down around you.</p>
+<p>Think of someone you deeply admire — a quality in them that moves you, inspires you, perhaps even stirs a faint longing. Hold that quality clearly: courage, creativity, warmth, directness, depth.</p>
+<p>Now ask: where does this quality live in me, even in a small or undeveloped form? This is not false modesty and not inflation — it is honest inquiry. We are rarely moved by what is entirely foreign to us. Admiration is often recognition.</p>
+<p>What would it mean to allow yourself more of this quality? What would have to shift? What have you been afraid would happen if you were more fully this?</p>
+<p>Breathe with it. The golden shadow is the invitation.`,
+   close:"You do not need to earn the qualities you admire. You need to recognise and claim them."},
+  {phase:"Relationships",title:"What I carry into the room",duration:6,
+   body:`<p>Let yourself settle into stillness. Take three full breaths.</p>
+<p>Think of your most important relationship — partner, parent, colleague, friend. Not what they do, but what you bring. What stories do you carry into that relationship from long before it began?</p>
+<p>Ask: what am I hoping this person will do for me that I have not yet learned to do for myself? What wound am I quietly asking them to heal? What parent am I searching for in them?</p>
+<p>These are not faults. They are the ordinary workings of a psyche shaped by early experience. The question is whether they are running the relationship, or whether you are.</p>
+<p>Breathe. What would this relationship look like if you lifted even one projection from it?</p>`,
+   close:"The gift of relationship is the pressure of a real other who refuses to stay in the role we have assigned them."},
+  {phase:"Living large",title:"The unlived life",duration:5,
+   body:`<p>Close your eyes and breathe slowly. Let the ordinary preoccupations loosen their grip for a few minutes.</p>
+<p>Jung said that the biggest shadow in most lives is not some dark secret — it is the simple fact of living small. Walking in shoes too small for us. Adapting and complying until the life we are living is a narrower version of the life we are capable of.</p>
+<p>Ask yourself quietly: what am I not giving myself permission to pursue? A talent left undeveloped? A desire never spoken aloud? A direction sensed but not taken?</p>
+<p>What would it take — not to do it immediately, but to admit that it is real? To stop pretending that the want isn't there?</p>
+<p>Breathe. The unlived life does not go away. It waits. Or it turns into symptoms. Or it spills sideways into projection and resentment.</p>`,
+   close:"You don't have to live your whole unlived life today. You only have to be honest about what is there."},
+  {phase:"The persona",title:"Taking off the mask",duration:5,
+   body:`<p>Settle into stillness. Notice who you have been today — which face, which role, which version of yourself you have been performing.</p>
+<p>The persona is not dishonesty. It is adaptation. The professional face, the competent face, the cheerful face. These are real parts of us. But they are not the whole.</p>
+<p>Ask: what have I been carrying today that I haven't shown? Not to blame yourself for not showing it — just to notice that it is there. The irritation beneath the politeness. The sadness beneath the busyness. The uncertainty beneath the confidence.</p>
+<p>Breathe into the hidden layer. Give it a moment of your honest attention. It has been there all day, waiting for exactly this.</p>`,
+   close:"The persona protects. But what it protects must occasionally be given room to breathe too."},
+  {phase:"Patterns",title:"The story you keep living",duration:6,
+   body:`<p>Find a moment of quiet. Let the breath become slow and voluntary.</p>
+<p>Think of a pattern that keeps repeating in your life. Not a dramatic crisis — just a familiar rhythm. The same kind of disappointment that arises again and again. The same response you give when threatened. The same way things end.</p>
+<p>Imagine watching it from a distance — as if you were watching it happen to someone you care about but have never met. What would you notice? What would you want to say to them?</p>
+<p>Now ask: what is this pattern protecting? What would have to be faced if it stopped? The pattern has a logic — it was formed for a reason. The question is whether that reason still applies.</p>`,
+   close:"Patterns don't end through force. They end when what they are protecting is finally seen and held."},
+  {phase:"Integration",title:"Holding both",duration:6,
+   body:`<p>Breathe deeply three times. Let the day fall away for these minutes.</p>
+<p>Jung's concept of integration is not about becoming better. It is about becoming more whole — holding more of what is true about you without needing to exile any of it.</p>
+<p>Think of a quality in yourself that you find most difficult to accept. Not a behaviour to be changed — a quality, a tendency, a way of being that embarrasses or disturbs you.</p>
+<p>Now ask: what would it look like to simply hold this — not indulge it, not punish it, but hold it as a real part of yourself, the way you would hold a difficult but honest fact?</p>
+<p>Breathe with it. Integration begins not with change but with honest acknowledgement. You cannot transform what you refuse to touch.</p>`,
+   close:"Wholeness is not comfort. It is a larger truth than the comfortable partial self."},
+  {phase:"Stillness",title:"Resting in not knowing",duration:5,
+   body:`<p>Let yourself simply be for a few minutes. No task, no question, no inquiry. Just this: the breath, the body, the room.</p>
+<p>Shadow work asks a great deal. It asks for honesty, courage, and the willingness to sit with discomfort. It is important to also sit with not-knowing — to allow the psyche to do its work beneath the surface, without forcing it.</p>
+<p>You don't need to understand everything today. You don't need to have arrived anywhere. The practice is the practice. Showing up is the work.</p>
+<p>Let your breath be easy. Let your thoughts come and go without following them. Let whatever has been stirred by this week's work settle, the way sediment settles in water when you stop disturbing it.</p>`,
+   close:"Rest is not avoidance. It is part of the rhythm of genuine inner work."},
+  {phase:"The complexes",title:"When something else speaks",duration:6,
+   body:`<p>Settle and breathe. Let the ordinary mind quiet a little.</p>
+<p>A complex is like a second voice — a cluster of feeling and memory that speaks as if it were you, but is not quite you. It has its own history, its own logic, its own emotional weather.</p>
+<p>Think of a moment recently when you reacted — to a person, a situation, a word — and the reaction felt bigger than the moment deserved. That is often a complex making itself heard.</p>
+<p>Ask: whose voice was that? Whose fear? Whose anger? Who inside you was suddenly seven years old again, or fourteen, or standing in a particular room?</p>
+<p>You don't need to fully answer this. Simply naming that a complex was activated is already a shift in relationship to it. Observation is not the same as possession.</p>`,
+   close:"The complex that is witnessed loses some of its autonomy. It can only fully possess you when it goes unseen."},
+  {phase:"Shadow in culture",title:"What the world reflects back",duration:5,
+   body:`<p>Find stillness. Breathe slowly.</p>
+<p>The shadow operates not only in individuals but in groups, cultures, and nations. Racism, tribalism, the demonisation of the other — these are collective projections, the shadow of an entire people externalised onto whoever is most conveniently different.</p>
+<p>Ask yourself today: what have I absorbed from the culture around me that I have not examined? What prejudices, assumptions, and invisible hierarchies have I inherited and passed on without question?</p>
+<p>This is not easy territory. The collective shadow is woven into the air we breathe. But awareness of it is the beginning of something different.</p>
+<p>Breathe with the discomfort if it arises. This too is shadow work.</p>`,
+   close:"The individual who does their own shadow work is contributing, in a small way, to the sanity of the collective."},
+  {phase:"Forgiveness",title:"What holding on costs",duration:6,
+   body:`<p>Settle your breath. Let yourself arrive fully in this moment.</p>
+<p>Think of someone you have not forgiven — a real or perceived injury that still carries charge. Not to justify what they did. Not to excuse harm. But simply to look at what carrying this has cost you.</p>
+<p>What does it take to keep this unforgiven? What part of your energy, your openness, your capacity to be present — is held hostage by this resentment?</p>
+<p>Forgiveness is not agreement. It is not reconciliation. It is the act of putting down a weight that was never yours to carry indefinitely. It is reclaiming the energy that has been locked in the past.</p>
+<p>You don't have to forgive today. But you can ask: am I willing to consider the possibility? That is enough to begin.</p>`,
+   close:"Forgiveness is shadow work. It requires admitting that we too are capable of the injury we have suffered."},
+  {phase:"The body as teacher",title:"What the flesh knows",duration:5,
+   body:`<p>Let your eyes close. Breathe without trying to change anything.</p>
+<p>The body carries what the mind refuses. Chronic tension, illness, fatigue without cause, the tight chest before a meeting you dread — these are the body's language for what has been swallowed.</p>
+<p>Today, simply listen. Take a slow scan from crown to feet. Notice without commentary. Notice where the body feels held, guarded, armoured. Where it feels open or easy.</p>
+<p>Ask your body — not your thinking mind — what it most needs right now. Rest? Movement? Expression? Permission to feel something? The body is wiser than the ego believes.</p>`,
+   close:"The psyche and the soma are one system. What cannot be processed mentally will seek expression somatically. The body is always already doing shadow work."},
+  {phase:"Courage",title:"The fear on the other side of growth",duration:6,
+   body:`<p>Find a moment of quiet and let yourself breathe.</p>
+<p>Every significant movement toward a larger life is guarded by fear. Not the fear of something terrible — but the fear of what will have to change, what will have to be given up, who we will have to stop pretending to be.</p>
+<p>Ask yourself: what is the growing edge for you right now? Where do you sense life calling you to something larger, more honest, more fully yourself — and feel yourself pulling back?</p>
+<p>Now ask: what specifically am I afraid of? Not in general — specifically. Name the fear. Examine it. Is it a real danger, or is it an old complex dressed up as caution?</p>
+<p>Fear is not a stop sign. It is often a signal that something important is close.</p>`,
+   close:"The soul asks more of us. Not more achievement — more honesty, more depth, more willingness to grow into what we actually are."},
+  {phase:"Equanimity",title:"Sitting with what cannot be fixed",duration:5,
+   body:`<p>Breathe slowly. Let yourself arrive fully in this moment without an agenda.</p>
+<p>Some things in our inner life cannot be resolved, only lived. The complexity of who we are, the contradictions that refuse to disappear, the grief that has no clear object — these are not problems to be solved. They are conditions to be inhabited with as much honesty and as little violence as possible.</p>
+<p>Shadow work does not produce a clean, orderly self. It produces a more honest one. More capable of holding complexity without needing to simplify it into something manageable.</p>
+<p>Breathe. Let what cannot be fixed remain unfixed for now. Let what is unresolved be simply unresolved. Your willingness to stay present with it — that is the work.</p>`,
+   close:"Equanimity is not indifference. It is the ground from which genuine engagement is possible."},
+  {phase:"Evening reflection",title:"What today revealed",duration:5,
+   body:`<p>The day is winding down. Let your breath slow and deepen.</p>
+<p>Before sleep, shadow work invites a simple review — not of what you accomplished, but of what you noticed. Not what you did, but what moved in you.</p>
+<p>Was there a moment of unexpected anger, sadness, or longing? A familiar pattern asserting itself? A quality you recognised in someone else that might live in you too?</p>
+<p>These are not failures. They are data. The shadow is made more visible through daily noticing. Over time, the patterns become legible, the complexes become familiar, the unconscious becomes a little more conscious.</p>
+<p>Breathe. You have done enough today simply by noticing.</p>`,
+   close:"Sleep is not an interruption of the inner work. It is where the work continues without the ego's interference."},
+  {phase:"The wound",title:"Where it began",duration:6,
+   body:`<p>Settle into stillness. Three slow breaths.</p>
+<p>Behind most complexes there is a wound — a moment, or a pattern of moments, when something in us was hurt and learned to protect itself. Not a wound to be dramatised or used as an explanation for everything. Simply a real experience that shaped a real response.</p>
+<p>Ask: what is my oldest wound? Not as a story you have told many times — but as a lived sensation. What does it feel like in the body? Where does it live?</p>
+<p>Now ask: what did that wound teach me to believe about myself, about others, about what the world is like? That belief may have been accurate for a child in that situation. Does it still apply?</p>`,
+   close:"The wound is not your identity. It is your history. There is a difference."},
+  {phase:"Shame and shadow",title:"What I have hidden from myself",duration:6,
+   body:`<p>Breathe deeply and let the defences soften a little. This is a private space.</p>
+<p>Shame is one of the shadow's most effective guards. It keeps us from looking at what we have done, felt, wanted, or been. It says: if anyone saw this, they would leave.</p>
+<p>Ask yourself gently: what am I most ashamed of? Not a generalised guilt — a specific thing. A behaviour, a feeling, a desire, a part of your history.</p>
+<p>Now ask: is this shame proportionate? Is this the whole of who you are, or one part among many? Is this a call to growth, or a punishment that has already lasted too long?</p>
+<p>Breathe. Shame thrives in silence and secrets. The simple act of looking at it — even just here, just now, just for yourself — is already dissolving some of its power.</p>`,
+   close:"You are more than the thing you are ashamed of. The shadow is not the whole."},
+  {phase:"The parent within",title:"Whose voice is that?",duration:5,
+   body:`<p>Find stillness. Let the breath slow.</p>
+<p>We each carry an internal version of our parents — not who they were, but who they were to us. Their voices live in our inner monologue, shaping what we allow ourselves to want, do, feel, become.</p>
+<p>Listen today for those voices. The one that says you're not enough. The one that says you're too much. The one that says what you want doesn't matter. The one that says stop being so sensitive, so emotional, so ambitious, so yourself.</p>
+<p>Ask: is this my voice, or a voice I inherited? Both may be present. Distinguishing between them is a lifetime's work — and it begins with this kind of listening.</p>`,
+   close:"You did not choose the voices you were given. But you can choose, slowly, which ones you continue to live by."},
+  {phase:"The present moment",title:"What is actually here",duration:5,
+   body:`<p>Breathe. Just for a few minutes, release the past and the future.</p>
+<p>Shadow work is concerned with what lives beneath the surface. But the surface matters too. The present moment is where the integration actually happens — not in theory, not in insight alone, but in how you act, how you speak, how you relate when something is stirred.</p>
+<p>What is actually here right now? In this room, in this body, in this life as it is today — not as it was or might be — what is present? What needs attention? What is being asked of you right now, in this ordinary moment?</p>
+<p>The work is never only interior. It must come back to this: the actual life, the actual people, the actual day.</p>`,
+   close:"Integration without action is contemplation. Action without integration is unconsciousness. Both matter."},
+  {phase:"Resistance",title:"What I keep avoiding",duration:6,
+   body:`<p>Settle. Breathe slowly. Allow yourself to be here.</p>
+<p>There is something you keep avoiding. Not a dramatic avoidance — a subtle, habitual one. A conversation not had. A feeling not felt. A step not taken. A mirror not looked into.</p>
+<p>Ask: what am I most consistently not doing, not facing, not saying? Where is my energy most reliably diverted?</p>
+<p>Resistance is not weakness. It is information. It points toward exactly what the psyche most needs to address. The thing we circle around is almost always the thing.</p>
+<p>You don't have to walk into it today. But you can name it. You can stop pretending you don't know it is there.</p>`,
+   close:"Whatever you are avoiding is not going away. It is waiting for you to be ready. Perhaps today is a little closer to ready."},
+  {phase:"Gratitude and shadow",title:"Even the dark has given something",duration:5,
+   body:`<p>Let your breath deepen and slow. Arrive here.</p>
+<p>Shadow work is often associated with difficulty — and it is difficult. But the shadow is also a source. It contains energy, creativity, capacity, and depth that the persona alone does not have access to.</p>
+<p>Think of something difficult in your history — a wound, a struggle, a failure, a loss. Now ask: what has this given me? Not to minimise it. Not to be falsely positive. But to look honestly: what strength, what depth, what understanding has come from this that would not have come otherwise?</p>
+<p>The shadow, when integrated, becomes resource. This is not a silver lining. It is the actual alchemy of shadow work.</p>`,
+   close:"The dark is not only what we must endure. It is also what makes us real."},
+  {phase:"The Self",title:"Something larger than the ego",duration:6,
+   body:`<p>Breathe deeply. Let yourself come to rest.</p>
+<p>Beyond the ego — beyond the persona, beyond the shadow, beyond the complex — Jung spoke of the Self: the larger ordering principle of the whole psyche. Not the ego's idea of who it wants to be, but the deeper pattern of who you actually are.</p>
+<p>Ask: what, in your life, feels most essentially you — not who you perform, not who you were told to be, but who you simply are? A quality, a way of moving through the world, a recurring sense of rightness in certain moments?</p>
+<p>This is the thread of the Self. Shadow work, at its deepest level, is not about eliminating darkness. It is about finding the thread of who you genuinely are beneath all the accumulated adaptations.</p>`,
+   close:"Individuation is the lifelong movement toward becoming who you actually are. It is not a destination. It is the direction."},
+  {phase:"Closing the day",title:"Enough",duration:4,
+   body:`<p>The day is done. Whatever happened, whatever was felt, whatever arose and passed — it is enough.</p>
+<p>You showed up. You did what you could with the consciousness you had. Tomorrow you will have a little more. That is how this works — not in dramatic revelations, but in the slow accumulation of honest attention.</p>
+<p>Breathe. Let the day release. Let your body rest. Let the unconscious do its quiet, necessary work in the dark.</p>
+<p>You are not finished. You will never be finished. But tonight, for these few breaths, you are enough exactly as you are.</p>`,
+   close:"Sleep is where the integration continues. Rest well."},
+  {phase:"Beginning again",title:"The practice is the practice",duration:5,
+   body:`<p>A new day. A new breath. The same work, returned to again.</p>
+<p>Shadow work has no graduation. No moment of completion where the work is done and the self is fully integrated. It deepens and spirals. What was worked through returns at a new level. What was seen obscures itself again and must be seen anew.</p>
+<p>This is not failure. This is the nature of a living psyche. The practice is not a means to an end. The practice — this returning, this willingness to look again, this not giving up on the possibility of knowing yourself more honestly — is itself the end.</p>
+<p>Breathe. You are here again. That is already something.</p>`,
+   close:"Return to the work not because you have failed but because the work asks to be returned to. That is its nature."},
+];
+
+// ── TIMER STATE ────────────────────────────────────────────────────────────────
+
+let timerInterval = null;
+let timerSeconds = 0;
+let timerRunning = false;
+let audioCtx = null;
+let audioNodes = [];
+
+// ── WEB AUDIO MEDITATION SOUNDSCAPE ───────────────────────────────────────────
+// Generates a peaceful ambient drone: singing bowl harmonics + soft binaural pulse
+
+function startMeditationAudio() {
+  try {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    audioNodes = [];
+
+    const masterGain = audioCtx.createGain();
+    masterGain.gain.setValueAtTime(0, audioCtx.currentTime);
+    masterGain.gain.linearRampToValueAtTime(0.35, audioCtx.currentTime + 4); // slow fade in
+    masterGain.connect(audioCtx.destination);
+    audioNodes.push(masterGain);
+
+    // Helper: create a soft oscillator layer
+    function addTone(freq, type, gainVal, detune) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      if (detune) osc.detune.value = detune;
+      gain.gain.value = gainVal;
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start();
+      audioNodes.push(osc, gain);
+      return osc;
+    }
+
+    // Fundamental drone — deep warm sine (like a Tibetan bowl)
+    addTone(110, 'sine', 0.5);          // A2
+    addTone(220, 'sine', 0.25);         // A3 octave
+    addTone(330, 'sine', 0.12);         // E4 perfect fifth harmonic
+    addTone(440, 'sine', 0.06);         // A4 — very quiet shimmer
+
+    // Slight detuned twin for warmth/chorus effect
+    addTone(110.3, 'sine', 0.18);
+    addTone(220.5, 'sine', 0.10);
+
+    // Slow LFO breathing pulse — makes it feel alive (like inhale/exhale)
+    const lfo = audioCtx.createOscillator();
+    const lfoGain = audioCtx.createGain();
+    lfo.type = 'sine';
+    lfo.frequency.value = 0.08;  // ~1 cycle per 12 seconds — very slow breath
+    lfoGain.gain.value = 0.10;
+    lfo.connect(lfoGain);
+    lfoGain.connect(masterGain.gain);
+    lfo.start();
+    audioNodes.push(lfo, lfoGain);
+
+    // High shimmer — very faint crystal overtone
+    addTone(880, 'sine', 0.03);
+    addTone(1320, 'sine', 0.015);
+
+  } catch(e) {
+    console.log('Audio not available:', e);
+  }
+}
+
+function stopMeditationAudio(gentle) {
+  if (!audioCtx) return;
+  try {
+    if (gentle) {
+      // Fade out over 3 seconds then close
+      const master = audioNodes[0];
+      if (master && master.gain) {
+        master.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 3);
+      }
+      setTimeout(() => {
+        audioNodes.forEach(n => { try { n.stop && n.stop(); } catch(e){} });
+        audioCtx.close();
+        audioCtx = null;
+        audioNodes = [];
+      }, 3200);
+    } else {
+      audioNodes.forEach(n => { try { n.stop && n.stop(); } catch(e){} });
+      audioCtx.close();
+      audioCtx = null;
+      audioNodes = [];
+    }
+  } catch(e) {}
+}
+
+function getTodayMed() {
+  const diff = Math.floor((new Date() - new Date("2024-01-01")) / 86400000);
+  return MEDITATIONS[diff % MEDITATIONS.length];
+}
+
+function renderMeditate() {
+  const med = getTodayMed();
+  const totalSec = med.duration * 60;
+  const container = document.getElementById('meditate-container');
+  container.innerHTML = `
+    <div class="fade-in">
+      <div class="med-phase">${med.phase}</div>
+      <div class="med-title">${med.title}</div>
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:1.5rem">
+        <div class="timer-ring" id="timer-ring" onclick="toggleTimer(${totalSec})">
+          <svg width="80" height="80" viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="35"/>
+            <circle class="prog" id="timer-prog" cx="40" cy="40" r="35"/>
+          </svg>
+          <div class="label" id="timer-label">${med.duration}'</div>
+        </div>
+        <div>
+          <div style="font-size:13px;color:#6a5038;margin-bottom:6px;font-family:'IM Fell English',Georgia,serif;font-style:italic">${med.duration}-minute guided session</div>
+          <div id="audio-status" style="font-size:12px;color:#b8956a;margin-bottom:4px;letter-spacing:.04em">▶ Tap to begin · peaceful music will play</div>
+          <div style="font-size:11px;color:#b8a080">Read slowly. The music fades in gently.</div>
+        </div>
+      </div>
+      <div class="med-body">${med.body}</div>
+      <div class="med-close">${med.close}</div>
+      <hr class="section-divider"/>
+      <button class="btn ghost sm" onclick="showScreen('inventory')" style="margin-top:.5rem">End the day with a review →</button>
+    </div>`;
+  timerSeconds = 0; timerRunning = false;
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+}
+
+function toggleTimer(total) {
+  const ring = document.getElementById('timer-ring');
+  if (timerRunning) {
+    // PAUSE
+    clearInterval(timerInterval); timerInterval = null; timerRunning = false;
+    stopMeditationAudio(false);
+    document.getElementById('timer-label').textContent = Math.ceil((total - timerSeconds)/60)+"'";
+    const statusEl = document.getElementById('audio-status');
+    if (statusEl) statusEl.textContent = '▶ Tap to resume with music';
+  } else {
+    // START / RESUME
+    timerRunning = true;
+    startMeditationAudio();
+    const statusEl = document.getElementById('audio-status');
+    if (statusEl) statusEl.textContent = '❙❙ Tap to pause · music playing';
+    timerInterval = setInterval(() => {
+      timerSeconds++;
+      const remaining = total - timerSeconds;
+      const circ = 220;
+      const offset = circ - (timerSeconds / total) * circ;
+      const prog = document.getElementById('timer-prog');
+      const label = document.getElementById('timer-label');
+      if (!prog) { clearInterval(timerInterval); return; }
+      prog.style.strokeDashoffset = offset;
+      if (remaining <= 0) {
+        clearInterval(timerInterval); timerRunning = false;
+        label.textContent = '✓';
+        prog.style.strokeDashoffset = 0;
+        stopMeditationAudio(true); // gentle fade out at end
+        const statusEl = document.getElementById('audio-status');
+        if (statusEl) statusEl.textContent = '✓ Session complete';
+      } else {
+        const m = Math.floor(remaining/60), s = remaining%60;
+        label.textContent = m+':'+(s<10?'0':'')+s;
+      }
+    }, 1000);
+  }
+}
+
+
+// ── INVITE ────────────────────────────────────────────────────────────────────
+
+const INVITE_MESSAGES = [
+  "I've been doing daily shadow work with this app — journaling, Jungian meditations, evening inventory. It's been genuinely useful. Thought you might like it.",
+  "Have you heard of shadow work? It's a Jungian practice for understanding the parts of yourself you've pushed aside. I found this app called Shadow Nation — quiet, thoughtful, no algorithm. Worth trying.",
+  "Started doing 5 minutes of Jungian self-reflection every morning. It sounds odd but it's been one of the more honest practices I've found. The app is called Shadow Nation.",
+  "Something I've been using for daily inner work — Shadow Nation. Meditations, prompts, evening inventory. Grounded in Jung. No notifications, no noise. Just you and the work.",
+];
+
+function renderInvite() {
+  const appUrl = window.location.href.split('?')[0];
+  const msgIdx = Math.floor(Date.now() / 86400000) % INVITE_MESSAGES.length;
+  const msg = INVITE_MESSAGES[msgIdx];
+  const encodedMsg = encodeURIComponent(msg + '\n\n' + appUrl);
+  const encodedSubject = encodeURIComponent('Shadow Nation — a Jungian daily practice');
+
+  const container = document.getElementById('invite-container');
+  container.innerHTML = `
+    <div class="fade-in">
+      <div class="invite-hero">
+        <div class="invite-hero-icon">☽</div>
+        <div class="invite-hero-title">Invite someone to Shadow Nation</div>
+        <div class="invite-hero-sub">Shadow work is more sustainable when someone you trust is doing it alongside you. Share the practice with a friend.</div>
+      </div>
+
+      <div class="invite-quote">
+        "The best thing I can do for any relationship is to work on my own stories myself — because if I can lift that off of you, that is an act of loving."<br>
+        <span style="font-size:12px;color:#9a7050;font-style:normal;letter-spacing:.06em">— Jungian depth psychology</span>
+      </div>
+
+      <div class="label-small" style="margin-bottom:10px">Your message — tap to copy</div>
+      <div class="copy-box" id="msg-copy-box" onclick="copyText('msg-copy-box', '${msg.replace(/'/g,"\'")}\n\n'+window.location.href, 'msg-copied')">
+        ${escHtml(msg)}<br/><br/><span style="color:#b8956a;font-size:12px">${appUrl}</span>
+      </div>
+      <span class="copied-toast" id="msg-copied">Copied ✓</span>
+
+      <div class="label-small" style="margin-bottom:10px;margin-top:1.2rem">Share via</div>
+
+      <a class="share-card" href="https://wa.me/?text=${encodedMsg}" target="_blank" rel="noopener">
+        <div class="share-icon" style="background:#e8f5e8">💬</div>
+        <div><div class="share-label">WhatsApp</div><div class="share-sub">Send to a contact directly</div></div>
+      </a>
+
+      <a class="share-card" href="mailto:?subject=${encodedSubject}&body=${encodedMsg}" target="_blank">
+        <div class="share-icon" style="background:#e8eef8">✉</div>
+        <div><div class="share-label">Email</div><div class="share-sub">Write a personal note alongside</div></div>
+      </a>
+
+      <a class="share-card" href="sms:?body=${encodedMsg}" target="_blank">
+        <div class="share-icon" style="background:#f0e8f8">💭</div>
+        <div><div class="share-label">SMS / iMessage</div><div class="share-sub">Quick share to your phone contacts</div></div>
+      </a>
+
+      <a class="share-card" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(msg + ' ' + appUrl)}" target="_blank" rel="noopener">
+        <div class="share-icon" style="background:#e8f0f8">𝕏</div>
+        <div><div class="share-label">Post on X / Twitter</div><div class="share-sub">Share with your followers</div></div>
+      </a>
+
+      <a class="share-card" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(appUrl)}" target="_blank" rel="noopener">
+        <div class="share-icon" style="background:#e0eaf4">in</div>
+        <div><div class="share-label">LinkedIn</div><div class="share-sub">Good for a professional network</div></div>
+      </a>
+
+      <div id="native-share-wrap" style="display:none;margin-bottom:10px">
+        <div class="share-card" onclick="nativeShare('${msg.replace(/'/g,"\'")}')">
+          <div class="share-icon" style="background:#f8f0e0">⬆</div>
+          <div><div class="share-label">Share…</div><div class="share-sub">Your device's share sheet</div></div>
+        </div>
+      </div>
+
+      <hr class="section-divider"/>
+      <div class="label-small" style="margin-bottom:8px">Or copy the link directly</div>
+      <div class="copy-box" id="link-copy-box" onclick="copyText('link-copy-box', window.location.href, 'link-copied')" style="font-size:13px;color:#9a7050">
+        ${appUrl}
+      </div>
+      <span class="copied-toast" id="link-copied">Copied ✓</span>
+
+      <p style="font-size:11px;color:#b8a080;text-align:center;margin-top:1.5rem;line-height:1.8">Shadow Nation is a personal practice — not a social platform.<br>No accounts, no feeds, no tracking. Just the work.</p>
+    </div>`;
+
+  // Show native share if available
+  if (navigator.share) {
+    document.getElementById('native-share-wrap').style.display = 'block';
+  }
+}
+
+function copyText(boxId, text, toastId) {
+  navigator.clipboard.writeText(text).then(() => {
+    const toast = document.getElementById(toastId);
+    if (toast) { toast.classList.add('show'); setTimeout(()=>toast.classList.remove('show'), 2500); }
+    const box = document.getElementById(boxId);
+    if (box) { box.style.background='#e8f0e0'; setTimeout(()=>box.style.background='',1200); }
+  }).catch(() => {
+    // Fallback for browsers without clipboard API
+    const el = document.createElement('textarea');
+    el.value = text; el.style.position='fixed'; el.style.opacity='0';
+    document.body.appendChild(el); el.select();
+    document.execCommand('copy'); document.body.removeChild(el);
+    const toast = document.getElementById(toastId);
+    if (toast) { toast.classList.add('show'); setTimeout(()=>toast.classList.remove('show'), 2500); }
+  });
+}
+
+function nativeShare(msg) {
+  if (navigator.share) {
+    navigator.share({
+      title: 'Shadow Nation — a Jungian daily practice',
+      text: msg,
+      url: window.location.href,
+    }).catch(()=>{});
+  }
+}
+
+// ── INVENTORY ──────────────────────────────────────────────────────────────────
+
+const INV_QUESTIONS = [
+  {key:'defects', label:'Character defects at work', q:'How did I act on my character defects today?',
+   sub:'Where did fear, selfishness, resentment, dishonesty, or avoidance show up — even subtly?', ph:'I noticed myself being short with someone when I felt threatened...'},
+  {key:'positive', label:'What I did well', q:'How did I act positively today?',
+   sub:'Where did I show up with honesty, care, courage, patience, or genuine presence?', ph:'I listened without trying to fix...'},
+  {key:'learned', label:'What I learned', q:'What did I learn about myself today?',
+   sub:'A pattern noticed, a feeling traced, a quality seen, something understood a little more clearly.', ph:'I realised that when I feel unseen I tend to...'},
+];
+
+function todayKey() { return new Date().toISOString().slice(0,10); }
+
+function formatDateLong(iso) {
+  const d = new Date(iso+'T12:00:00');
+  return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+
+function renderInventory() {
+  const container = document.getElementById('inventory-container');
+  const today = todayKey();
+  const entries = state.inventoryEntries || {};
+  const todayEntry = entries[today] || {};
+  const pastDates = Object.keys(entries).filter(d => d !== today).sort().reverse().slice(0,7);
+
+  container.innerHTML = `
+    <div class="fade-in">
+      <div style="margin-bottom:1.5rem">
+        <div class="label-small" style="margin-bottom:4px">Evening inventory</div>
+        <div style="font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:13px;color:#9a7050">${formatDateLong(today)}</div>
+      </div>
+
+      ${INV_QUESTIONS.map(q => `
+        <div style="margin-bottom:1.5rem">
+          <div class="inv-q">${q.q}</div>
+          <div class="inv-sub">${q.sub}</div>
+          <textarea class="inv-ta" id="inv-${q.key}" placeholder="${q.ph}" rows="4"
+            oninput="saveInvEntry('${q.key}', this.value)">${todayEntry[q.key]||''}</textarea>
+        </div>`).join('')}
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:1.5rem">
+        <button class="btn" onclick="saveInventoryFull()">Save inventory ✓</button>
+        <button class="btn ghost sm" onclick="clearInventory()">Clear today</button>
+      </div>
+
+      <div class="send-diary-wrap">
+        <div class="send-diary-title">✉ Send diary to your therapist</div>
+        <div class="send-diary-body">Compose an email with your last 7 days of entries — formatted and ready to share with a professional who supports your inner work.</div>
+        <div class="email-row">
+          <input class="therapist-email" id="therapist-email-input" type="email"
+            placeholder="therapist@example.com"
+            value="${state.therapistEmail||''}"
+            oninput="state.therapistEmail=this.value;saveState()"/>
+          <button class="btn sm" onclick="sendDiary()">Send diary →</button>
+        </div>
+        <div style="font-size:11px;color:#b8a080;margin-top:8px">Opens your email app. Nothing is sent automatically — you review and send.</div>
+      </div>
+
+      ${pastDates.length > 0 ? `
+        <hr class="section-divider"/>
+        <div class="label-small" style="margin-bottom:12px">Past entries</div>
+        ${pastDates.map(date => {
+          const e = entries[date] || {};
+          return `<div class="inv-entry">
+            <div class="inv-entry-date">${formatDateLong(date)}</div>
+            ${INV_QUESTIONS.map(q => e[q.key] ? `
+              <div class="inv-entry-q">${q.label}</div>
+              <div class="inv-entry-a">${escHtml(e[q.key])}</div>` : '').join('')}
+          </div>`;
+        }).join('')}` : ''}
+    </div>`;
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+}
+
+function saveInvEntry(key, val) {
+  const today = todayKey();
+  if (!state.inventoryEntries) state.inventoryEntries = {};
+  if (!state.inventoryEntries[today]) state.inventoryEntries[today] = {};
+  state.inventoryEntries[today][key] = val;
+  saveState();
+}
+
+function saveInventoryFull() {
+  const today = todayKey();
+  if (!state.inventoryEntries) state.inventoryEntries = {};
+  if (!state.inventoryEntries[today]) state.inventoryEntries[today] = {};
+  INV_QUESTIONS.forEach(q => {
+    const el = document.getElementById('inv-'+q.key);
+    if (el) state.inventoryEntries[today][q.key] = el.value;
+  });
+  saveState();
+  const t = document.getElementById('save-toast');
+  t.style.opacity = '1'; setTimeout(() => t.style.opacity = '0', 2000);
+}
+
+function clearInventory() {
+  const today = todayKey();
+  if (state.inventoryEntries) delete state.inventoryEntries[today];
+  saveState();
+  renderInventory();
+}
+
+
+function sendDiary() {
+  const email = document.getElementById('therapist-email-input')?.value.trim() || state.therapistEmail;
+  const entries = state.inventoryEntries || {};
+  const dates = Object.keys(entries).sort().reverse().slice(0,7);
+
+  if (dates.length === 0) {
+    alert('You have no inventory entries to send yet. Complete your evening inventory for a few days first.');
+    return;
+  }
+
+  let body = `Personal shadow work diary — ${state.userName || 'User'}\n`;
+  body += '='.repeat(50) + '\n\n';
+
+  dates.forEach(date => {
+    const e = entries[date] || {};
+    const d = new Date(date+'T12:00:00');
+    const label = d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    body += label + '\n' + '-'.repeat(40) + '\n';
+    if (e.defects) body += 'Character defects at work:\n' + e.defects + '\n\n';
+    if (e.positive) body += 'What I did well:\n' + e.positive + '\n\n';
+    if (e.learned)  body += 'What I learned about myself:\n' + e.learned + '\n\n';
+    body += '\n';
+  });
+
+  body += '---\nSent from Shadow Nation — a Jungian self-reflection practice.\nThis is personal reflection material, not a clinical document.';
+
+  const subject = encodeURIComponent('Shadow Nation Diary — '+( state.userName||'') +' — '+new Date().toLocaleDateString('en-GB'));
+  const encodedBody = encodeURIComponent(body);
+  const to = encodeURIComponent(email||'');
+  window.location.href = `mailto:${to}?subject=${subject}&body=${encodedBody}`;
+}
+
+// ── SCREEN SWITCHING ──────────────────────────────────────────────────────────
+
+function showScreen(name) {
+  if (!state.userName && name !== 'login') return;
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('screen-'+name);
+  if (!el) return;
+  el.classList.add('active');
+  window._readingExpanded = false;
+  if (name==='home') renderHome();
+  if (name==='library') renderLibrary();
+  if (name==='exercises') renderExercises();
+  if (name==='quiz') renderQuiz();
+  if (name==='meditate') renderMeditate();
+  if (name==='inventory') renderInventory();
+  if (name==='invite') renderInvite();
+  if (name!=='meditate' && timerInterval) { clearInterval(timerInterval); timerInterval=null; timerRunning=false; stopMeditationAudio(false); }
+}
+
+// ── HOME ──────────────────────────────────────────────────────────────────────
+
+function getTimeOfDay() {
+  const h = new Date().getHours();
+  if (h >= 5 && h < 13) return 'morning';
+  if (h >= 18 || h < 5) return 'evening';
+  return 'neutral';
+}
+
+function getStreakMilestone(streak) {
+  if (streak === 7) return { n:'7', msg:'One week of honest looking. The shadow has begun to know you are paying attention.' };
+  if (streak === 14) return { n:'14', msg:'Two weeks. The practice is becoming a relationship, not just an intention.' };
+  if (streak === 21) return { n:'21', msg:'Three weeks. What once felt like effort is becoming a way of seeing.' };
+  if (streak === 30) return { n:'30', msg:'A month. You are different from who you were when you began — even if you cannot yet say how.' };
+  if (streak === 60) return { n:'60', msg:'Two months of returning. This is what individuation actually looks like: not transformation, but fidelity.' };
+  if (streak === 90) return { n:'90', msg:'Ninety days. The work has taken root.' };
+  return null;
+}
+
+function getFirstSentence(text) {
+  const stripped = text.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  const m = stripped.match(/^.{60,}?[.!?…]/);
+  return m ? m[0] : stripped.slice(0, 120) + '…';
+}
+
+function renderHome(daysMissed) {
+  const day = ALL_DAYS[state.currentDay];
+  const tod = getTimeOfDay();
+  const streak = state.streak || 0;
+  const milestone = streak !== state.streakLastMilestone ? getStreakMilestone(streak) : null;
+  if (milestone) { state.streakLastMilestone = streak; saveState(); }
+
+  const alreadyRead = state.completedDays.includes(state.currentDay);
+  const pct = Math.round(state.completedDays.length / TOTAL_DAYS * 100);
+
+  // Time of day label
+  const todLabels = { morning: '🌤 Good morning', evening: '🌙 Good evening', neutral: '☽ Welcome back' };
+  const todClass = { morning: 'tod-morning', evening: 'tod-evening', neutral: 'tod-neutral' };
+  const greeting = state.userName ? todLabels[tod]+', '+state.userName : todLabels[tod];
+
+  // Top of home
+  let topHTML = `<span class="tod-badge ${todClass[tod]}">${greeting}</span>`;
+
+  // Return message
+  if (daysMissed >= 2) {
+    topHTML += `<div class="return-banner fade-in" style="margin-bottom:1rem">
+      <div class="return-title">You've been away for ${daysMissed} day${daysMissed>1?'s':''}.</div>
+      <div class="return-body">That's fine. The shadow doesn't go anywhere. It waits patiently for you to look again. Start with just one sentence today — nothing more is required.</div>
+    </div>`;
+  }
+
+  // Streak milestone
+  if (milestone) {
+    topHTML += `<div class="milestone-banner fade-in" style="margin-bottom:1rem">
+      <div class="milestone-number">${milestone.n}</div>
+      <div style="font-size:11px;color:#9a7050;letter-spacing:.1em;text-transform:uppercase;margin:4px 0">day streak</div>
+      <div class="milestone-msg">${milestone.msg}</div>
+    </div>`;
+  }
+
+  // Evening nudge
+  let todCard = '';
+  if (tod === 'evening') {
+    const inv = state.inventoryEntries || {};
+    const todayDone = inv[todayKey()] && Object.values(inv[todayKey()]).some(v=>v.trim());
+    if (!todayDone) {
+      todCard = `<div style="background:#f0eaf8;border:1px solid #c8b0d8;border-radius:12px;padding:14px 18px;margin-bottom:1rem;cursor:pointer" onclick="showScreen('inventory')">
+        <div style="font-size:11px;color:#7a5898;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">🌙 Evening inventory</div>
+        <div style="font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:14px;color:#4a3060;line-height:1.6">Before the day closes — take a few minutes to review how you showed up today.</div>
+        <div style="font-size:12px;color:#9a78a8;margin-top:8px">Tap to open →</div>
+      </div>`;
+    }
+  }
+
+  // Build full home screen content
+  const container = document.getElementById('home-inner');
+  if (!container) return;
+
+  container.innerHTML = `
+    ${topHTML}
+
+    <!-- Daily reading -->
+    <div style="background:#fff8f0;border:1px solid #d8c8b0;border-radius:16px;padding:22px 22px 20px;margin-bottom:1.2rem;box-shadow:0 1px 6px rgba(120,80,30,.08)" class="fade-in">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+        <span class="day-badge">Day ${state.currentDay+1}</span>
+        <span style="font-size:11px;color:#9a7850;letter-spacing:.06em">${day.moduleIcon} ${day.moduleTitle}</span>
+      </div>
+
+      <div style="font-size:12px;color:#9a7050;letter-spacing:.06em;margin-bottom:10px;font-style:italic">${day.title}</div>
+
+      <div class="one-sentence">${getFirstSentence(day.text)}</div>
+
+      <div class="full-reading" id="full-reading-block">
+        <div class="reading-text" style="font-size:15px;color:#3a2a18;font-style:normal;font-family:'Lato',sans-serif;font-weight:300;margin-top:0">${day.text}</div>
+        <div class="concept-box" style="margin-top:1rem"><p>${day.concept}</p></div>
+      </div>
+
+      <button class="expand-link" id="expand-btn" onclick="toggleReading()">Read the full reflection ↓</button>
+
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px">
+        ${alreadyRead
+          ? '<span style="font-size:13px;color:#5a8040">✓ Read today</span><button class="btn ghost sm" onclick="advanceDay()" style="font-size:12px">Next day →</button>'
+          : '<button class="btn sm" onclick="markDayRead()">Mark as read →</button>'}
+        <button class="btn ghost sm" onclick="showScreen('meditate')" style="font-size:12px">Meditate ↗</button>
+      </div>
+    </div>
+
+    ${todCard}
+
+    <!-- Invite nudge (shows every 7 days of streak) -->
+    ${(state.streak||0)>0 && (state.streak||0)%7===0 ? `
+    <div style="background:#faf0e0;border:1px solid #d8c8a8;border-radius:12px;padding:14px 18px;margin-bottom:1rem;cursor:pointer" onclick="showScreen('invite')">
+      <div style="font-size:11px;color:#9a7050;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">✦ ${state.streak}-day milestone</div>
+      <div style="font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:14px;color:#5a3820;line-height:1.6">Know someone who could use this practice? Invite them to Shadow Nation.</div>
+      <div style="font-size:12px;color:#b8956a;margin-top:8px">Share the practice →</div>
+    </div>` : ''}
+
+    <!-- Progress -->
+    <div style="margin-bottom:1.2rem">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+        <span class="label-small">Course progress</span>
+        <span style="font-size:12px;color:#9a8060">${state.completedDays.length} / ${TOTAL_DAYS} days</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    </div>
+
+    <!-- Modules -->
+    <div class="label-small" style="margin-bottom:10px">Modules</div>
+    <div id="home-modules-inner"></div>
+
+    <hr class="section-divider"/>
+    <p style="font-size:12px;color:#9a8060;text-align:center;line-height:1.8">Jungian educational content for personal reflection only — not a substitute for therapy.</p>
+  `;
+
+  // Expand state persists during session
+  if (window._readingExpanded) toggleReading(true);
+
+  // Modules
+  const mods = document.getElementById('home-modules-inner');
+  MODULES.forEach(m => {
+    const mDays = ALL_DAYS.filter(d => d.moduleId===m.id);
+    const done = mDays.filter(d => state.completedDays.includes(ALL_DAYS.indexOf(d))).length;
+    const pctM = Math.round(done/mDays.length*100);
+    const el = document.createElement('div');
+    el.className = 'module-item';
+    el.onclick = () => openLesson(m.id);
+    el.innerHTML = `<div style="font-size:20px;flex-shrink:0">${m.icon}</div>
+      <div style="flex:1;min-width:0">
+        <div class="module-title">${m.title}</div>
+        <div class="module-sub">${m.subtitle}</div>
+        <div class="progress-bar" style="margin-top:8px"><div class="progress-fill" style="width:${pctM}%"></div></div>
+      </div>
+      <div style="font-size:12px;color:#9a8060;flex-shrink:0;padding-left:10px">${done}/${mDays.length}</div>`;
+    mods.appendChild(el);
+  });
+}
+
+window._readingExpanded = false;
+function toggleReading(forceOpen) {
+  const block = document.getElementById('full-reading-block');
+  const btn = document.getElementById('expand-btn');
+  if (!block) return;
+  const open = forceOpen || !block.classList.contains('open');
+  window._readingExpanded = open;
+  block.classList.toggle('open', open);
+  if (btn) btn.textContent = open ? 'Close ↑' : 'Read the full reflection ↓';
+}
+
+function markDayRead() {
+  if (!state.completedDays.includes(state.currentDay)) {
+    state.completedDays.push(state.currentDay);
+  }
+  saveState();
+  renderHome();
+}
+
+function advanceDay() {
+  if (state.currentDay < TOTAL_DAYS - 1) {
+    state.currentDay++;
+    saveState();
+  }
+  renderHome();
+}
+
+// ── LIBRARY ───────────────────────────────────────────────────────────────────
+
+function renderLibrary() {
+  const list = document.getElementById('library-list');
+  list.innerHTML = '';
+  MODULES.forEach(m => {
+    const header = document.createElement('div');
+    header.style.cssText = 'display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;margin-top:24px';
+    header.innerHTML = `<span style="font-size:24px">${m.icon}</span><div><div style="font-family:\'IM Fell English\',Georgia,serif;font-style:italic;font-size:19px;color:#2a1a0a;margin-bottom:3px">${m.title}</div><div style="font-size:12px;color:#8a7050">${m.subtitle}</div></div>`;
+    list.appendChild(header);
+    m.days.forEach((d, di) => {
+      const globalIdx = ALL_DAYS.findIndex(a => a.moduleId===m.id && a.dayInModule===di+1);
+      const done = state.completedDays.includes(globalIdx);
+      const el = document.createElement('div');
+      el.className = 'card';
+      el.onclick = () => openLessonDay(m.id, di);
+      el.innerHTML = `<div style="display:flex;align-items:center;gap:10px">
+        <div style="width:22px;height:22px;border-radius:50%;border:0.5px solid ${done?'#5a8040':'#d0b890'};background:${done?'#e8f0e0':'#faf4ea'};display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;color:${done?'#3a7020':'#9a8060'}">${done?'✓':di+1}</div>
+        <div>
+          <div style="font-family:\'IM Fell English\',Georgia,serif;font-style:italic;font-size:14px;color:#3a2a18">${d.title}</div>
+          <div style="font-size:11px;color:#8a7050;margin-top:2px">${done?'Read':'Not yet read'}</div>
+        </div>
+      </div>`;
+      list.appendChild(el);
+    });
+  });
+}
+
+function openLesson(moduleId) {
+  const m = MODULES.find(x=>x.id===moduleId);
+  openLessonDay(moduleId, 0);
+}
+
+function openLessonDay(moduleId, dayIdx) {
+  const m = MODULES.find(x=>x.id===moduleId);
+  const d = m.days[dayIdx];
+  const globalIdx = ALL_DAYS.findIndex(a=>a.moduleId===moduleId && a.dayInModule===dayIdx+1);
+  document.getElementById('lesson-breadcrumb').textContent = m.icon+' '+m.title+' — Day '+(dayIdx+1);
+  const container = document.getElementById('lesson-content');
+  const done = state.completedDays.includes(globalIdx);
+  let navHTML = '';
+  if (dayIdx > 0) navHTML += `<button class="btn ghost sm" onclick="openLessonDay(${moduleId},${dayIdx-1})" style="margin-right:8px">← Previous</button>`;
+  if (dayIdx < m.days.length-1) navHTML += `<button class="btn sm" onclick="openLessonDay(${moduleId},${dayIdx+1})">Next →</button>`;
+  container.innerHTML = `
+    <div class="lesson-title fade-in">${d.title}</div>
+    <div class="lesson-sub">${m.icon} ${m.title}</div>
+    <div class="lesson-body fade-in"><p>${d.text}</p></div>
+    <div class="concept-box fade-in"><p>${d.concept}</p></div>
+    <div style="margin-top:1.5rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      ${done ? '<span style="font-size:13px;color:#80b860">✓ Read</span>' : `<button class="btn sm" onclick="markLessonRead(${globalIdx})">Mark as read</button>`}
+      ${navHTML}
+    </div>`;
+  showScreen('lesson');
+}
+
+function markLessonRead(globalIdx) {
+  if (!state.completedDays.includes(globalIdx)) state.completedDays.push(globalIdx);
+  saveState();
+  // re-render
+  const day = ALL_DAYS[globalIdx];
+  openLessonDay(day.moduleId, day.dayInModule-1);
+}
+
+// ── EXERCISES ─────────────────────────────────────────────────────────────────
+
+function renderExercises() {
+  const list = document.getElementById('exercise-list');
+  list.innerHTML = '';
+  EXERCISES.forEach(ex => {
+    const el = document.createElement('div');
+    el.style.cssText = 'margin-bottom:20px';
+    const savedNotes = state.exerciseNotes[ex.id] || {};
+    el.innerHTML = `
+      <div class="exercise-block">
+        <div class="exercise-label">${ex.module}</div>
+        <div class="exercise-title">${ex.icon} ${ex.title}</div>
+        <div class="exercise-body">${ex.intro}</div>
+        <ol style="margin:0 0 14px 16px;color:#8a7050;font-size:14px;line-height:1.8">
+          ${ex.steps.map(s=>`<li style="margin-bottom:6px">${s}</li>`).join('')}
+        </ol>
+        <hr style="border:none;border-top:0.5px solid #2a2018;margin:14px 0"/>
+        ${ex.prompts.map((p,i)=>`
+          <div style="margin-bottom:14px">
+            <div style="font-size:12px;color:#7a6040;margin-bottom:6px;font-style:italic">${p}</div>
+            <textarea class="exercise-textarea" id="ex-${ex.id}-${i}" placeholder="Write freely…" rows="3" oninput="saveExNote('${ex.id}',${i},this.value)">${savedNotes[i]||''}</textarea>
+          </div>`).join('')}
+      </div>`;
+    list.appendChild(el);
+  });
+}
+
+function saveExNote(exId, idx, val) {
+  if (!state.exerciseNotes[exId]) state.exerciseNotes[exId] = {};
+  state.exerciseNotes[exId][idx] = val;
+  saveState();
+}
+
+// ── QUIZ ──────────────────────────────────────────────────────────────────────
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  const qs = state.quizState;
+  if (qs.done) {
+    const pct = Math.round(qs.score / QUIZ_QUESTIONS.length * 100);
+    container.innerHTML = `
+      <div style="text-align:center;padding:2rem 0 1rem">
+        <div class="score-circle">${qs.score}/${QUIZ_QUESTIONS.length}</div>
+        <div style="font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:20px;color:#2a1a0a;margin-bottom:8px">${pct>=80?'Well held.':pct>=60?'Good ground.':'Keep going.'}</div>
+        <div style="font-size:14px;color:#6a5038;line-height:1.7;max-width:400px;margin:0 auto 1.5rem">${pct>=80?'You have absorbed this material deeply. Return to the course to deepen it further.':pct>=60?'A solid foundation. Some concepts are still consolidating — worth revisiting the relevant modules.':'The shadow resists easy understanding. Return to the course, sit with the ideas, and try the quiz again.'}</div>
+        <button class="btn" onclick="resetQuiz()">Retake quiz</button>
+      </div>
+      <hr class="section-divider"/>
+      <div class="label-small" style="margin-bottom:12px">Review your answers</div>
+      ${QUIZ_QUESTIONS.map((q,i)=>{
+        const ans = qs.answers[i];
+        const correct = ans===q.correct;
+        return `<div style="margin-bottom:16px;padding:14px 16px;background:#fff8f0;border-radius:10px;border:1px solid ${correct?'#5a8040':'#c04030'}">
+          <div style="font-size:13px;color:${correct?'#3a7020':'#9a2010'};margin-bottom:6px">${correct?'✓ Correct':'✗ Incorrect'}</div>
+          <div style="font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:14px;color:#3a2a18;margin-bottom:8px;line-height:1.6">${q.q}</div>
+          <div style="font-size:13px;color:#6a5038">Correct answer: <span style="color:#a08050">${q.opts[q.correct]}</span></div>
+          <div style="font-size:12px;color:#8a7050;margin-top:6px;line-height:1.6">${q.explanation}</div>
+        </div>`;
+      }).join('')}`;
+    return;
+  }
+  const q = QUIZ_QUESTIONS[qs.current];
+  const answered = qs.answers[qs.current] !== undefined;
+  container.innerHTML = `
+    <div class="quiz-counter">Question ${qs.current+1} of ${QUIZ_QUESTIONS.length}</div>
+    <div class="progress-bar" style="margin-bottom:1.5rem"><div class="progress-fill" style="width:${(qs.current/QUIZ_QUESTIONS.length)*100}%"></div></div>
+    <div class="quiz-q">${q.q}</div>
+    <div class="quiz-opts">
+      ${q.opts.map((opt,i)=>{
+        let cls = 'quiz-opt';
+        if (answered) {
+          if (i===q.correct) cls+=' reveal';
+          else if (i===qs.answers[qs.current] && qs.answers[qs.current]!==q.correct) cls+=' wrong';
+        }
+        return `<button class="${cls}" onclick="answerQuiz(${i})" ${answered?'disabled':''}>${opt}</button>`;
+      }).join('')}
+    </div>
+    ${answered ? `<div class="quiz-result">${q.explanation}</div>
+      <button class="btn sm" onclick="nextQuestion()">${qs.current<QUIZ_QUESTIONS.length-1?'Next question →':'See results →'}</button>` : ''}`;
+}
+
+function answerQuiz(idx) {
+  const qs = state.quizState;
+  if (qs.answers[qs.current] !== undefined) return;
+  qs.answers[qs.current] = idx;
+  if (idx === QUIZ_QUESTIONS[qs.current].correct) qs.score++;
+  saveState();
+  renderQuiz();
+}
+
+function nextQuestion() {
+  const qs = state.quizState;
+  if (qs.current < QUIZ_QUESTIONS.length - 1) { qs.current++; }
+  else { qs.done = true; }
+  saveState();
+  renderQuiz();
+}
+
+function resetQuiz() {
+  state.quizState = { current: 0, answers: [], score: 0, done: false };
+  saveState();
+  renderQuiz();
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+
+loadState();
+if (!state.userName) {
+  document.getElementById('screen-login').classList.add('active');
+} else {
+  document.getElementById('screen-login').style.display = 'none';
+  enterApp();
+}
+</script>
+</body>
+</html>
